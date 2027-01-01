@@ -65,9 +65,13 @@ dbt docs generate
 dbt docs serve
 ```
 
-## Next phase
+## Governed AI analytics extension
 
-Extend the project with a governed semantic layer, conversational analytics and automated analytical validation. The goal is to reuse consistent business metric definitions across BI tools, AI applications and workflow automation rather than duplicate business logic in each interface.
+The [governed analytics extension](analytics/README.md) demonstrates a shared MetricFlow metric catalog, a read-only MCP interface for conversational BI, a local HTTP API for n8n, and analytical evaluation fixtures. Nine metrics cover recurring revenue movements and product engagement; eight local tests validate the query boundary, MRR reconciliation, reference answers, and the MCP wire protocol.
+
+The default demo is synthetic and requires no cloud credentials. The BigQuery/MetricFlow live path and n8n import still need integration verification. The existing reporting marts and dashboards remain unchanged.
+
+[Setup and examples →](analytics/README.md)
 
 ## About
 
