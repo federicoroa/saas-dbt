@@ -27,14 +27,15 @@ semantic_models:
 - name: governed_mrr
   model: ref('fct_governed_mrr_movements')
   defaults:
-    agg_time_dimension: month
+    agg_time_dimension: portfolio_movement_month
   entities:
   - name: portfolio_customer_month_id
     type: primary
     expr: customer_month_id
   dimensions:
-  - name: month
+  - name: portfolio_movement_month
     type: time
+    expr: month
     type_params:
       time_granularity: month
   measures:
