@@ -1,0 +1,130 @@
+[
+  {
+    "id": "mrr_bridge",
+    "question": "How did net new MRR change month by month January through May 2025?",
+    "expected_plan": {
+      "metric": "net_new_mrr",
+      "start": "2025-01-01",
+      "end": "2025-05-31",
+      "grain": "month",
+      "by_feature": false
+    },
+    "expected_rows": [
+      {
+        "period": "2025-01-01",
+        "value": 100
+      },
+      {
+        "period": "2025-02-01",
+        "value": 250
+      },
+      {
+        "period": "2025-03-01",
+        "value": -150
+      },
+      {
+        "period": "2025-04-01",
+        "value": 80
+      },
+      {
+        "period": "2025-05-01",
+        "value": -220
+      }
+    ]
+  },
+  {
+    "id": "reactivation",
+    "question": "What MRR came from returning customers in April 2025?",
+    "expected_plan": {
+      "metric": "reactivation_mrr",
+      "start": "2025-04-01",
+      "end": "2025-04-30",
+      "grain": "month",
+      "by_feature": false
+    },
+    "expected_rows": [
+      {
+        "period": "2025-04-01",
+        "value": 80
+      }
+    ]
+  },
+  {
+    "id": "churn_signed",
+    "question": "How much signed churn MRR was recorded in May 2025?",
+    "expected_plan": {
+      "metric": "churn_mrr",
+      "start": "2025-05-01",
+      "end": "2025-05-31",
+      "grain": "month",
+      "by_feature": false
+    },
+    "expected_rows": [
+      {
+        "period": "2025-05-01",
+        "value": -200
+      }
+    ]
+  },
+  {
+    "id": "active_distinct",
+    "question": "How many distinct customers used the product in January 2025?",
+    "expected_plan": {
+      "metric": "active_customers",
+      "start": "2025-01-01",
+      "end": "2025-01-31",
+      "grain": "month",
+      "by_feature": false
+    },
+    "expected_rows": [
+      {
+        "period": "2025-01-01",
+        "value": 2
+      }
+    ]
+  },
+  {
+    "id": "events_by_feature",
+    "question": "Show January 2025 events split by feature.",
+    "expected_plan": {
+      "metric": "product_events",
+      "start": "2025-01-01",
+      "end": "2025-01-31",
+      "grain": "month",
+      "by_feature": true
+    },
+    "expected_rows": [
+      {
+        "period": "2025-01-01",
+        "feature_name": "calls",
+        "value": 20
+      },
+      {
+        "period": "2025-01-01",
+        "feature_name": "messages",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "id": "daily_duration",
+    "question": "How many seconds of usage did we record each day January 1-2 2025?",
+    "expected_plan": {
+      "metric": "usage_seconds",
+      "start": "2025-01-01",
+      "end": "2025-01-02",
+      "grain": "day",
+      "by_feature": false
+    },
+    "expected_rows": [
+      {
+        "period": "2025-01-01",
+        "value": 600
+      },
+      {
+        "period": "2025-01-02",
+        "value": 600
+      }
+    ]
+  }
+]
