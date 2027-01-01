@@ -1,57 +1,74 @@
-# SaaS Analytics Pipeline (dbt + BigQuery + Tableau)
+# SaaS Analytics Engineering Portfolio
 
-A modular, production-grade data transformation pipeline built with **dbt Core** and **Google BigQuery**, modeling SaaS business operations (MRR rollups, LTV, support health, and daily product engagement).
+**From raw SaaS operational data to business-ready reporting with dbt, BigQuery and Tableau.**
 
----
+This personal project demonstrates an end-to-end analytics engineering workflow: modeling customer, subscription, payment, usage and support data; defining analytical grains; applying data quality tests; and delivering dashboards for revenue and product teams.
 
-## Live Dashboards
+## Explore the dashboards
 
-* **[SaaS MRR & Revenue Concentration](https://public.tableau.com/app/profile/federico.roa.rubinstein/viz/SaaSMRRRevenueConcentrationDashboard/Dashboard1)** — monthly MRR bridge (`fct_mrr_movements`) and customer revenue concentration (`dim_customer`).
-* **[Product Engagement Overview](https://public.tableau.com/app/profile/federico.roa.rubinstein/viz/ProductEngagementOverview/Dashboard1)** — monthly feature usage trends (`fct_daily_usage`).
+| Revenue analytics | Product analytics |
+|---|---|
+| [SaaS MRR & Revenue Concentration](https://public.tableau.com/app/profile/federico.roa.rubinstein/viz/SaaSMRRRevenueConcentrationDashboard/Dashboard1) | [Product Engagement Overview](https://public.tableau.com/app/profile/federico.roa.rubinstein/viz/ProductEngagementOverview/Dashboard1) |
+| Monthly recurring revenue movements and customer concentration | Feature-level product usage and monthly engagement trends |
 
----
+## Architecture
 
-## Architecture & Lineage
+```mermaid
+flowchart LR
+    A["Raw SaaS data"] --> B["Staging views"]
+    B --> C["Intermediate models"]
+    C --> D["Analytical marts"]
+    D --> E["Tableau dashboards"]
+```
 
-Follows a **Staging → Intermediate → Marts** layered architecture for clean separation of concerns:
-* **Staging (`models/staging/`):** Clean 1:1 view layer over raw tables (`customers`, `subscriptions`, `payments`, `usage`, `tickets`). Standardizes column names and types.
-* **Intermediate (`models/intermediate/`):** Materialized rollups performing aggregations per customer (MRR, total payments, CSAT, daily usage).
-* **Marts (`models/marts/`):** High-performance analytical tables for BI tools (`dim_customer`, `fct_subscriptions`, `fct_daily_usage`, `fct_mrr_movements`).
+**BigQuery + dbt Core** provide the transformation and modeling layer.
 
----
+- **Staging** (`models/staging/`): standardizes source columns and data types across customers, subscriptions, payments, usage and support tickets.
+- **Intermediate** (`models/intermediate/`): reusable customer-level and time-based calculations for MRR, payment history, CSAT and product usage.
+- **Marts** (`models/marts/`): documented analytical facts and dimensions built around explicit business grains.
+- **Visualization**: Tableau Public dashboards consume the resulting analytical models.
 
-## What Each Mart Answers
+## Business use cases
 
-| Mart | Grain | Answers |
+| Model | Grain | Business question |
 |---|---|---|
-| `dim_customer` | 1 row per customer | Who are our customers, and how healthy/valuable is each one *right now*? (current MRR/ARR, lifetime value, support ticket load, active/churned/prospect status) |
-| `fct_subscriptions` | 1 row per subscription contract | What subscription contracts exist, and what are their terms and economics? (plan, billing cycle, MRR/ARR, duration, active flag) |
-| `fct_daily_usage` | 1 row per customer/feature/day | How is the product actually being used, day to day? (which features, how often, is engagement growing) |
-| `fct_mrr_movements` | 1 row per customer per month | How and why is MRR changing month over month? (New Logo / Expansion / Contraction / Churn / Reactivation attribution, not just the current snapshot) |
+| `dim_customer` | Customer | Which customers are paying, how much recurring revenue do they generate, and what is their support history? |
+| `fct_subscriptions` | Subscription | What subscription contracts exist, and what are their terms and economics? |
+| `fct_daily_usage` | Customer × feature × day | Which features are customers using, and how is engagement changing? |
+| `fct_mrr_movements` | Customer × month | How does MRR change, including new logos, expansion, contraction, churn and reactivation? |
 
----
+## Engineering decisions
 
-## Technical Features
+- **Explicit grains and keys:** customer, subscription and daily usage fact tables are modeled at distinct grains, reducing ambiguity when building reports.
+- **Reusable transformations:** customer-level revenue, payment and support calculations are separated from the final customer dimension.
+- **Incremental processing:** the daily usage mart uses a surrogate key and an incremental date filter, with schema changes configured to append new columns.
+- **Data quality:** dbt schema tests cover uniqueness, required fields, referential integrity and accepted subscription status values.
+- **Lineage and documentation:** dbt model references and schema descriptions expose dependencies and the meaning of key columns.
 
-* **Incremental Logic:** Configured with `materialized='incremental'`, composite `unique_key`, and `on_schema_change='append_new_columns'` for high-volume event logs.
-* **Modular Schema Tests:** Separate `schema.yml` files per directory asserting `unique`, `not_null`, `relationships`, and `accepted_values` constraints.
+This is a portfolio implementation, not a production deployment. Production hardening would include a late-arriving-data lookback for incremental usage, complete customer-month coverage and explicit reconciliation tests for MRR movements.
 
----
+## Run locally
 
-## Quickstart
+Prerequisites: a BigQuery project with the expected source tables, credentials for that project, and a working dbt BigQuery adapter.
 
-1. **Clone Repo & Install Dependencies:**
-   ```
-   git clone https://github.com/federicoroa/saas-dbt.git
-   cd saas-dbt
-   ```
+```bash
+git clone https://github.com/federicoroa/saas-dbt.git
+cd saas-dbt
+pip install dbt-bigquery
+```
 
-2. **Configure your BigQuery connection** in `~/.dbt/profiles.yml` (or via dbt Cloud's connection UI), pointing at your own GCP project and dataset.
+Configure the `default` profile in `~/.dbt/profiles.yml` (or your dbt Cloud connection) and point the source definitions at your own dataset.
 
-3. **Build the project:**
-   ```
-   dbt build
-   ```
-   This runs all models in dependency order (staging → intermediate → marts) and executes every schema test.
+```bash
+dbt build
+dbt docs generate
+dbt docs serve
+```
 
-4. **Explore the lineage** with `dbt docs generate && dbt docs serve` to see the full DAG and column-level documentation.
+## Next phase
+
+Extend the project with a governed semantic layer, conversational analytics and automated analytical validation. The goal is to reuse consistent business metric definitions across BI tools, AI applications and workflow automation rather than duplicate business logic in each interface.
+
+## About
+
+Built by [Federico Roa Rubinstein](https://www.linkedin.com/in/federico-roa-rubinstein/) — Analytics Engineer focused on data modeling, governed metrics, enterprise BI and AI-powered analytics.
