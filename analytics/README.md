@@ -60,13 +60,17 @@ Start the HTTP API on the same local machine:
 ```bash
 python -m uvicorn analytics.api:app --host 127.0.0.1 --port 8000
 ```
-Import [n8n_governed_mrr.json](../automation/n8n_governed_mrr.json), then execute manually. The workflow calls the same governed metric boundary. If n8n runs in Docker, use a private network or an appropriate host address instead of container localhost; do not expose the unauthenticated demo API to the internet. Import/execution in n8n has not been verified; the HTTP contract was tested locally.
+Import [n8n_governed_mrr.json](../automation/n8n_governed_mrr.json), then execute manually. The workflow calls the same governed metric boundary. If n8n runs in Docker, use a private network or an appropriate host address instead of container localhost; do not expose the unauthenticated demo API to the internet. Import/execution in the n8n runtime has not been verified. An automated contract test replays the exact method, URL path and JSON body from the exported n8n HTTP Request node against the fixture-backed API and checks its response against the reference result.
 
 ## Evaluation approach
 
 [evaluation cases](../evaluations/cases.json) record natural-language questions, expected structured plans, and independently specified fixture answers. Tests verify the reference plans, signed MRR reconciliation, distinct counts, date/grain restrictions, API rejection of unknown metrics and MCP tool responses.
 
-To evaluate a specific LLM, give it the questions and catalog (not expected plans), capture its plans keyed by case ID in a JSON object, and run:
+To evaluate a specific LLM, export an answer-free prompt:
+```bash
+python -m evaluations.export_challenge > challenge.txt
+```
+Pass only `challenge.txt` to a fresh model conversation (no repository files or reference answers). Save its unmodified JSON output as `plans.json`, then run:
 ```bash
 python -m evaluations.evaluate_plans plans.json
 ```
