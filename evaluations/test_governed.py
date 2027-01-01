@@ -75,6 +75,28 @@ class EvaluationTests(unittest.TestCase):
             self.assertEqual(client.post("/query", json={"metric":"unknown","start":"2025-04-01","end":"2025-04-30"}).status_code, 400)
             self.assertEqual(client.post("/query", json={"metric":"product_events","start":"2025-04-01","end":"2025-04-30","sql":"SELECT 1"}).status_code, 422)
 
+    def test_n8n_workflow_http_contract(self):
+        from urllib.parse import urlparse
+        workflow = json.loads((HERE.parent / "automation/n8n_governed_mrr.json").read_text())
+        node = next(n for n in workflow["nodes"] if n["type"] == "n8n-nodes-base.httpRequest")
+        params = node["parameters"]
+        with patch.dict("os.environ", {"SAAS_ANALYTICS_BACKEND": "fixture"}):
+            response = TestClient(app).request(params["method"],
+                urlparse(params["url"]).path, json=json.loads(params["jsonBody"]))
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["synthetic"])
+        reference = next(c for c in json.loads((HERE / "cases.json").read_text())
+                         if c["id"] == "mrr_bridge")
+        self.assertEqual(response.json()["rows"], reference["expected_rows"])
+
+    def test_challenge_export_omits_reference_answers(self):
+        from evaluations.export_challenge import build_prompt
+        prompt = build_prompt()
+        for case in json.loads((HERE / "cases.json").read_text()):
+            self.assertIn(case["question"], prompt)
+        self.assertNotIn("expected_plan", prompt)
+        self.assertNotIn("expected_rows", prompt)
+
     def test_mcp_contract(self):
         with patch.dict("os.environ", {"SAAS_ANALYTICS_BACKEND": "fixture"}):
             self.assertEqual(list_metrics(), catalog())
