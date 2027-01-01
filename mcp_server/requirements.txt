@@ -1,0 +1,6 @@
+dbt-metricflow[dbt-bigquery]==0.16.0
+dbt-core==1.12.8
+dbt-bigquery==1.12.5
+metricflow==0.214.0
+mcp==1.30.0
+PyYAML>=6,<7
