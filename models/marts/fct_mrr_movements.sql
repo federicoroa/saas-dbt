@@ -46,6 +46,7 @@ with_lag as (
 )
 
 select
+    to_hex(sha256(to_json_string(struct(customer_id, month)))) as customer_month_id,
     customer_id,
     month,
     mrr,
