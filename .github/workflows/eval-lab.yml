@@ -1,0 +1,61 @@
+name: SaaS evaluation lab
+on:
+  push:
+    branches: [eval-lab]
+    paths:
+      - 'models/**'
+      - 'macros/**'
+      - 'tests/**'
+      - 'evaluations/**'
+      - 'analytics/**'
+      - 'mcp_server/**'
+      - 'dbt_project.yml'
+      - 'ci/profiles.yml'
+      - 'ci/run-request.txt'
+      - '.github/workflows/eval-lab.yml'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: saas-eval-ci
+  cancel-in-progress: false
+jobs:
+  build-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install -r analytics/requirements.txt 'dbt-core==1.12.8' 'dbt-bigquery==1.12.5' 'dbt-metricflow[dbt-bigquery]'
+          python -m pip check
+          dbt --version
+      - name: Offline query and fixture tests
+        run: |
+          python -m unittest discover -s evaluations -v
+          python -m unittest mcp_server.test_catalog_extension -v
+      - name: Authenticate with Google Cloud
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          project_id: warm-melody-330414
+          workload_identity_provider: projects/658826885273/locations/global/workloadIdentityPools/saas-eval-ci/providers/github
+          service_account: saas-eval-ci@warm-melody-330414.iam.gserviceaccount.com
+      - name: Build isolated marts and run dbt tests
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          dbt debug
+          dbt parse
+          dbt build --full-refresh
+      - name: Live MetricFlow smoke tests
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          mf list metrics
+          mf query --metrics portfolio_net_new_mrr --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31
+          mf query --metrics portfolio_active_customers,portfolio_product_events --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31

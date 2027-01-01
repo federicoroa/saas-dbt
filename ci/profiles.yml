@@ -1,0 +1,13 @@
+default:
+  target: eval_ci
+  outputs:
+    eval_ci:
+      type: bigquery
+      method: oauth
+      project: warm-melody-330414
+      dataset: saas_eval_ci
+      location: US
+      threads: 2
+      job_execution_timeout_seconds: 300
+      job_retries: 0
+      maximum_bytes_billed: 1000000000
