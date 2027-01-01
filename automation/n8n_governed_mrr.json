@@ -1,0 +1,52 @@
+{
+  "name": "SaaS analytics - governed MRR demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7f735990-061c-4112-9ccc-c4559b565984",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/query",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"metric\": \"net_new_mrr\", \"start\": \"2025-01-01\", \"end\": \"2025-05-31\", \"grain\": \"month\", \"by_feature\": false}",
+        "options": {}
+      },
+      "id": "881a526a-b95b-49a4-8180-ebb7575224e6",
+      "name": "Query governed MRR",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Query governed MRR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
