@@ -29,7 +29,7 @@ semantic_models:
   defaults:
     agg_time_dimension: month
   entities:
-  - name: customer_month_id
+  - name: portfolio_customer_month_id
     type: primary
     expr: customer_month_id
   dimensions:
@@ -38,27 +38,27 @@ semantic_models:
     type_params:
       time_granularity: month
   measures:
-  - name: net_new_mrr
+  - name: portfolio_net_new_mrr
     agg: sum
     expr: net_new_mrr
     description: Signed change in monthly recurring revenue across completed customer-months.
-  - name: new_logo_mrr
+  - name: portfolio_new_logo_mrr
     agg: sum
     expr: new_logo_mrr
     description: MRR from the first paid month of a customer.
-  - name: reactivation_mrr
+  - name: portfolio_reactivation_mrr
     agg: sum
     expr: reactivation_mrr
     description: MRR from returning customers after a zero-MRR month.
-  - name: expansion_mrr
+  - name: portfolio_expansion_mrr
     agg: sum
     expr: expansion_mrr
     description: Positive MRR change from previously paying customers.
-  - name: contraction_mrr
+  - name: portfolio_contraction_mrr
     agg: sum
     expr: contraction_mrr
     description: Negative MRR change from customers who remain paying.
-  - name: churn_mrr
+  - name: portfolio_churn_mrr
     agg: sum
     expr: churn_mrr
     description: Negative MRR change when a previously paying customer becomes zero-MRR.
@@ -67,7 +67,7 @@ semantic_models:
   defaults:
     agg_time_dimension: event_date
   entities:
-  - name: daily_usage_id
+  - name: portfolio_daily_usage_id
     type: primary
     expr: daily_usage_id
   dimensions:
@@ -78,71 +78,71 @@ semantic_models:
   - name: feature_name
     type: categorical
   measures:
-  - name: product_events
+  - name: portfolio_product_events
     agg: sum
     expr: total_usage_count
     description: Total feature usage event count.
-  - name: usage_seconds
+  - name: portfolio_usage_seconds
     agg: sum
     expr: total_duration_seconds
     description: Total duration of feature usage in seconds.
-  - name: active_customers
+  - name: portfolio_active_customers
     agg: count_distinct
     expr: case when total_usage_count > 0 then customer_id end
     description: Distinct customers with at least one usage event in the selected
       period.
 metrics:
-- name: net_new_mrr
-  label: Net New Mrr
+- name: portfolio_net_new_mrr
+  label: Portfolio Net New Mrr
   description: Signed change in monthly recurring revenue across completed customer-months.
   type: simple
   type_params:
-    measure: net_new_mrr
-- name: new_logo_mrr
-  label: New Logo Mrr
+    measure: portfolio_net_new_mrr
+- name: portfolio_new_logo_mrr
+  label: Portfolio New Logo Mrr
   description: MRR from the first paid month of a customer.
   type: simple
   type_params:
-    measure: new_logo_mrr
-- name: reactivation_mrr
-  label: Reactivation Mrr
+    measure: portfolio_new_logo_mrr
+- name: portfolio_reactivation_mrr
+  label: Portfolio Reactivation Mrr
   description: MRR from returning customers after a zero-MRR month.
   type: simple
   type_params:
-    measure: reactivation_mrr
-- name: expansion_mrr
-  label: Expansion Mrr
+    measure: portfolio_reactivation_mrr
+- name: portfolio_expansion_mrr
+  label: Portfolio Expansion Mrr
   description: Positive MRR change from previously paying customers.
   type: simple
   type_params:
-    measure: expansion_mrr
-- name: contraction_mrr
-  label: Contraction Mrr
+    measure: portfolio_expansion_mrr
+- name: portfolio_contraction_mrr
+  label: Portfolio Contraction Mrr
   description: Negative MRR change from customers who remain paying.
   type: simple
   type_params:
-    measure: contraction_mrr
-- name: churn_mrr
-  label: Churn Mrr
+    measure: portfolio_contraction_mrr
+- name: portfolio_churn_mrr
+  label: Portfolio Churn Mrr
   description: Negative MRR change when a previously paying customer becomes zero-MRR.
   type: simple
   type_params:
-    measure: churn_mrr
-- name: product_events
-  label: Product Events
+    measure: portfolio_churn_mrr
+- name: portfolio_product_events
+  label: Portfolio Product Events
   description: Total feature usage event count.
   type: simple
   type_params:
-    measure: product_events
-- name: usage_seconds
-  label: Usage Seconds
+    measure: portfolio_product_events
+- name: portfolio_usage_seconds
+  label: Portfolio Usage Seconds
   description: Total duration of feature usage in seconds.
   type: simple
   type_params:
-    measure: usage_seconds
-- name: active_customers
-  label: Active Customers
+    measure: portfolio_usage_seconds
+- name: portfolio_active_customers
+  label: Portfolio Active Customers
   description: Distinct customers with at least one usage event in the selected period.
   type: simple
   type_params:
-    measure: active_customers
+    measure: portfolio_active_customers

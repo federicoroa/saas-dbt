@@ -35,7 +35,7 @@ Example question: "What was net new MRR by month from January through May 2025?"
 
 ### Metric catalog
 
-The dbt YAML contains six signed MRR movement measures (net new, new logo, expansion, contraction, churn, reactivation) and three engagement measures (events, usage seconds and distinct active customers). No unbounded SQL tool is exposed. MRR requests use completed calendar months only; engagement can be grouped by day/month or feature. The fixture contains only January–May 2025 revenue and January–February product usage; unavailable dates return no rows, not fabricated zeroes.
+The extension namespaces all MetricFlow measures and metrics with a `portfolio_` prefix to avoid altering or shadowing the original semantic models. The MCP and HTTP API retain their short names, which map to the prefixed MetricFlow metrics. The dbt YAML contains six signed MRR movement measures (net new, new logo, expansion, contraction, churn, reactivation) and three engagement measures (events, usage seconds and distinct active customers). No unbounded SQL tool is exposed. MRR requests use completed calendar months only; engagement can be grouped by day/month or feature. The fixture contains only January–May 2025 revenue and January–February product usage; unavailable dates return no rows, not fabricated zeroes.
 
 The new MRR mart handles churn in interior gaps and reactivation as an increase from zero. The underlying source still uses monthly subscription overlap (not a month-end snapshot). Existing Tableau models are unchanged. Before production use, establish the business's precise MRR definition and validate the source, historical subscription dates and late-arriving events.
 
@@ -48,7 +48,7 @@ pip install 'dbt-core>=1.9,<1.12' 'dbt-bigquery>=1.9,<1.12' 'dbt-metricflow[dbt-
 pip check
 dbt build
 mf validate-configs
-mf query --metrics net_new_mrr --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-05-31
+mf query --metrics portfolio_net_new_mrr --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-05-31
 SAAS_ANALYTICS_BACKEND=metricflow python -m analytics.mcp_server
 ```
 

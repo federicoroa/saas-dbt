@@ -2,6 +2,7 @@
 import json
 import unittest
 import sys
+import yaml
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 from pathlib import Path
@@ -22,6 +23,15 @@ class EvaluationTests(unittest.TestCase):
                 result = query(**case["expected_plan"], backend="fixture")
                 self.assertEqual(result["rows"], case["expected_rows"])
                 self.assertTrue(result["synthetic"])
+
+    def test_unique_metric_names(self):
+        root = HERE.parent / "models"
+        names = []
+        for path in root.rglob("*.yml"):
+            spec = yaml.safe_load(path.read_text()) or {}
+            names += [metric["name"] for metric in spec.get("metrics", [])]
+        self.assertEqual(len(names), len(set(names)), "Duplicate dbt metric names")
+        self.assertTrue(all(item["metricflow_name"].startswith("portfolio_") for item in catalog()))
 
     def test_external_plan_evaluation(self):
         from evaluations.evaluate_plans import evaluate

@@ -12,12 +12,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = yaml.safe_load((ROOT / "models/marts/governed_metrics.yml").read_text())
-METRICS = {m["name"]: m for m in SPEC["metrics"]}
-MEASURES = {m["name"]: (s, m) for s in SPEC["semantic_models"] for m in s["measures"]}
+METRICS = {m["name"].removeprefix("portfolio_"): m for m in SPEC["metrics"]}
+MEASURES = {m["name"].removeprefix("portfolio_"): (s, m) for s in SPEC["semantic_models"] for m in s["measures"]}
 
 def catalog():
     return [
-        {"name": name, "description": metric["description"],
+        {"name": name, "metricflow_name": metric["name"], "description": metric["description"],
          "allowed_grains": ["month"] if is_mrr(name) else ["day", "month"],
          "feature_breakdown": not is_mrr(name)}
         for name, metric in METRICS.items()
@@ -83,10 +83,11 @@ def fixture_query(metric, start, end, grain, by_feature):
 def metricflow_query(metric, start, end, grain, by_feature):
     group = "metric_time__" + grain
     if by_feature:
-        group += ",daily_usage_id__feature_name"
+        group += ",portfolio_daily_usage_id__feature_name"
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "result.csv"
-        command = ["mf", "query", "--metrics", metric, "--group-by", group,
+        metricflow_name = METRICS[metric]["name"]
+        command = ["mf", "query", "--metrics", metricflow_name, "--group-by", group,
                    "--start-time", start.isoformat(), "--end-time", end.isoformat(),
                    "--csv", str(path)]
         try:
@@ -102,12 +103,12 @@ def metricflow_query(metric, start, end, grain, by_feature):
                 row = {k.lower(): v for k, v in record.items()}
                 # MetricFlow emits date-like strings; retain ISO date and numerical values.
                 period = row.get(time_column) or row.get("metric_time")
-                if period is None or metric not in row:
+                if period is None or metricflow_name not in row:
                     raise RuntimeError("Unexpected MetricFlow CSV schema.")
-                number = row[metric]
+                number = row[metricflow_name]
                 value = None if number in (None, "") else float(Decimal(number))
-                feature = row.get("daily_usage_id__feature_name")
-                if by_feature and "daily_usage_id__feature_name" not in row:
+                feature = row.get("portfolio_daily_usage_id__feature_name")
+                if by_feature and "portfolio_daily_usage_id__feature_name" not in row:
                     raise RuntimeError("Unexpected MetricFlow feature breakdown.")
                 results.append({"period": period[:10],
                                 **({"feature_name": feature} if by_feature else {}),
