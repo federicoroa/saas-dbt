@@ -67,7 +67,7 @@ dbt docs serve
 
 ## Governed AI analytics extension
 
-The [governed analytics extension](analytics/README.md) demonstrates a shared MetricFlow metric catalog, a read-only MCP interface for conversational BI, a local HTTP API for n8n, and analytical evaluation fixtures. Nine metrics cover recurring revenue movements and product engagement; nine local tests validate the query boundary, MRR reconciliation, reference answers, and the MCP wire protocol.
+The [governed analytics extension](analytics/README.md) demonstrates a shared MetricFlow metric catalog, a read-only MCP interface for conversational BI, a local HTTP API for n8n, and analytical evaluation fixtures. Nine metrics cover recurring revenue movements and product engagement; eleven local tests validate the query boundary, MRR reconciliation, reference answers, and the MCP wire protocol.
 
 ### Conversational BI demo
 
@@ -77,7 +77,7 @@ Ask a compatible MCP client:
 
 The LLM selects a metric and query parameters; MetricFlow generates the SQL from the semantic definitions. The MCP interface does not expose arbitrary SQL. The same governed boundary supports the local n8n workflow.
 
-**Validation:** dbt parsing and MetricFlow discovery were verified in Google Cloud Shell with dbt 1.12.8 and dbt-bigquery 1.12.5: 17 metrics are discoverable, including nine namespaced portfolio metrics. The local test suite passes nine tests. Hosted MCP connectivity and n8n workflow execution still require end-to-end verification.
+**Validation:** dbt parsing and MetricFlow discovery were verified in Google Cloud Shell with dbt 1.12.8 and dbt-bigquery 1.12.5: 17 metrics are discoverable, including nine namespaced portfolio metrics. The local suite passes eleven tests, including a replay of the exported n8n HTTP request. A separate hosted MCP demo exposing the original eight metrics successfully queried six MRR metrics for all twelve months of 2026 from ChatGPT. Deployment of the extended catalog and actual execution inside n8n remain unverified. The answer-free LLM planner challenge is available in the extension instructions; no model accuracy score is claimed.
 
 The default fixture demo is synthetic and requires no cloud credentials. The existing reporting marts and dashboards remain unchanged.
 
