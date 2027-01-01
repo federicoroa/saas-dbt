@@ -67,9 +67,19 @@ dbt docs serve
 
 ## Governed AI analytics extension
 
-The [governed analytics extension](analytics/README.md) demonstrates a shared MetricFlow metric catalog, a read-only MCP interface for conversational BI, a local HTTP API for n8n, and analytical evaluation fixtures. Nine metrics cover recurring revenue movements and product engagement; eight local tests validate the query boundary, MRR reconciliation, reference answers, and the MCP wire protocol.
+The [governed analytics extension](analytics/README.md) demonstrates a shared MetricFlow metric catalog, a read-only MCP interface for conversational BI, a local HTTP API for n8n, and analytical evaluation fixtures. Nine metrics cover recurring revenue movements and product engagement; nine local tests validate the query boundary, MRR reconciliation, reference answers, and the MCP wire protocol.
 
-The default demo is synthetic and requires no cloud credentials. The BigQuery/MetricFlow live path and n8n import still need integration verification. The existing reporting marts and dashboards remain unchanged.
+### Conversational BI demo
+
+Ask a compatible MCP client:
+
+> Show monthly net new MRR for 2025. Discover the governed metric and its dimensions before querying, plot the returned values, and explain the largest monthly movements. Identify the data as synthetic.
+
+The LLM selects a metric and query parameters; MetricFlow generates the SQL from the semantic definitions. The MCP interface does not expose arbitrary SQL. The same governed boundary supports the local n8n workflow.
+
+**Validation:** dbt parsing and MetricFlow discovery were verified in Google Cloud Shell with dbt 1.12.8 and dbt-bigquery 1.12.5: 17 metrics are discoverable, including nine namespaced portfolio metrics. The local test suite passes nine tests. Hosted MCP connectivity and n8n workflow execution still require end-to-end verification.
+
+The default fixture demo is synthetic and requires no cloud credentials. The existing reporting marts and dashboards remain unchanged.
 
 [Setup and examples →](analytics/README.md)
 
