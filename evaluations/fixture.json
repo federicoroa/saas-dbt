@@ -1,0 +1,138 @@
+{
+  "governed_mrr": [
+    {
+      "date": "2025-01-01",
+      "customer_id": "a",
+      "net_new_mrr": 100,
+      "new_logo_mrr": 100,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 0,
+      "contraction_mrr": 0,
+      "churn_mrr": 0
+    },
+    {
+      "date": "2025-02-01",
+      "customer_id": "a",
+      "net_new_mrr": 50,
+      "new_logo_mrr": 0,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 50,
+      "contraction_mrr": 0,
+      "churn_mrr": 0
+    },
+    {
+      "date": "2025-03-01",
+      "customer_id": "a",
+      "net_new_mrr": -150,
+      "new_logo_mrr": 0,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 0,
+      "contraction_mrr": 0,
+      "churn_mrr": -150
+    },
+    {
+      "date": "2025-04-01",
+      "customer_id": "a",
+      "net_new_mrr": 80,
+      "new_logo_mrr": 0,
+      "reactivation_mrr": 80,
+      "expansion_mrr": 0,
+      "contraction_mrr": 0,
+      "churn_mrr": 0
+    },
+    {
+      "date": "2025-05-01",
+      "customer_id": "a",
+      "net_new_mrr": -20,
+      "new_logo_mrr": 0,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 0,
+      "contraction_mrr": -20,
+      "churn_mrr": 0
+    },
+    {
+      "date": "2025-02-01",
+      "customer_id": "b",
+      "net_new_mrr": 200,
+      "new_logo_mrr": 200,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 0,
+      "contraction_mrr": 0,
+      "churn_mrr": 0
+    },
+    {
+      "date": "2025-03-01",
+      "customer_id": "b",
+      "net_new_mrr": 0,
+      "new_logo_mrr": 0,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 0,
+      "contraction_mrr": 0,
+      "churn_mrr": 0
+    },
+    {
+      "date": "2025-04-01",
+      "customer_id": "b",
+      "net_new_mrr": 0,
+      "new_logo_mrr": 0,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 0,
+      "contraction_mrr": 0,
+      "churn_mrr": 0
+    },
+    {
+      "date": "2025-05-01",
+      "customer_id": "b",
+      "net_new_mrr": -200,
+      "new_logo_mrr": 0,
+      "reactivation_mrr": 0,
+      "expansion_mrr": 0,
+      "contraction_mrr": 0,
+      "churn_mrr": -200
+    }
+  ],
+  "governed_usage": [
+    {
+      "date": "2025-01-01",
+      "customer_id": "a",
+      "feature_name": "calls",
+      "total_usage_count": 10,
+      "total_duration_seconds": 600
+    },
+    {
+      "date": "2025-01-01",
+      "customer_id": "a",
+      "feature_name": "messages",
+      "total_usage_count": 4,
+      "total_duration_seconds": 0
+    },
+    {
+      "date": "2025-01-02",
+      "customer_id": "a",
+      "feature_name": "calls",
+      "total_usage_count": 8,
+      "total_duration_seconds": 480
+    },
+    {
+      "date": "2025-01-02",
+      "customer_id": "b",
+      "feature_name": "calls",
+      "total_usage_count": 2,
+      "total_duration_seconds": 120
+    },
+    {
+      "date": "2025-02-01",
+      "customer_id": "b",
+      "feature_name": "messages",
+      "total_usage_count": 5,
+      "total_duration_seconds": 0
+    },
+    {
+      "date": "2025-02-01",
+      "customer_id": "c",
+      "feature_name": "calls",
+      "total_usage_count": 0,
+      "total_duration_seconds": 0
+    }
+  ]
+}
