@@ -68,3 +68,18 @@ models:
           - relationships:
               to: ref('stg_customers')
               field: customer_id
+
+  - name: fct_mrr_movements
+    description: "Monthly customer MRR movement bridge at one row per customer and month."
+    columns:
+      - name: customer_month_id
+        description: "Deterministic surrogate key for the customer-month grain."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: month
+        tests:
+          - not_null
