@@ -64,6 +64,22 @@ jobs:
           printf '\n## Expanded benchmark: 40 reference answers\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
           cat /tmp/expanded-reference.json >> "$GITHUB_STEP_SUMMARY"
           printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Score recovered Qwen structured-output benchmark
+        if: contains(github.event.head_commit.message, '[score-qwen-v2]')
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          set -euo pipefail
+          python -m evaluations.run_expanded score evaluations/expanded/qwen_v2_candidates.json --execute --output /tmp/qwen-v2-scores.json
+          cat /tmp/qwen-v2-scores.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s=json.load(open("/tmp/qwen-v2-scores.json"))["scores"]
+          print("## Qwen2.5-Coder 7B structured-output benchmark\n")
+          print("| Arm | Correct | Executed | Silent errors |")
+          print("|---|---:|---:|---:|")
+          for mode,r in s.items(): print(f"| {mode} | {r['correct']}/{r['total']} | {r['executed']} | {r['silent_errors']} |")
+          PY
       - name: Live MetricFlow smoke tests
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/ci
