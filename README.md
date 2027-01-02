@@ -83,6 +83,18 @@ The default fixture demo is synthetic and requires no cloud credentials. The exi
 
 [Setup and examples →](analytics/README.md)
 
+## AI analytics reliability benchmark
+
+On the [eval-lab branch](https://github.com/federicoroa/saas-dbt/tree/eval-lab), an executable 40-question experiment compares schema-only Text-to-SQL, documented Text-to-SQL and governed MetricFlow plans against independently verified BigQuery reference values.
+
+| Approach | Correct answers |
+|---|---:|
+| Schema-only SQL | 8/40 (20%) |
+| Documented SQL | 20/40 (50%) |
+| Governed MetricFlow | 35/40 (87.5%) |
+
+With Qwen2.5-Coder 7B on synthetic SaaS data, the governed approach reduced silent numerical errors from 12 to 2 versus documented SQL. This is a single-model experiment, not a universal accuracy claim: metric selection still produced errors. [Case study and failure analysis](https://github.com/federicoroa/saas-dbt/blob/eval-lab/evaluations/expanded/CASE_STUDY.md).
+
 ## About
 
 Built by [Federico Roa Rubinstein](https://www.linkedin.com/in/federico-roa-rubinstein/) — Analytics Engineer focused on data modeling, governed metrics, enterprise BI and AI-powered analytics.
