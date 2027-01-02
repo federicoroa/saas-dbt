@@ -1,1 +1,1 @@
-Check first-time Google Cloud federation and isolated dbt build after bootstrap attempt.
+Verify Google Cloud authentication after successful bootstrap and IAM propagation.
