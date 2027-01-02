@@ -1,0 +1,90 @@
+{
+  "01": {
+    "action": "query",
+    "metrics": [
+      "billing_cash_collected_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "02": {
+    "action": "query",
+    "metrics": [
+      "billing_invoiced_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "03": {
+    "action": "query",
+    "metrics": [
+      "billing_payment_volume_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "04": {
+    "action": "query",
+    "metrics": [
+      "billing_gross_settlement_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "05": {
+    "action": "query",
+    "metrics": [
+      "billing_ledger_cash_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "06": {
+    "action": "query",
+    "metrics": [
+      "billing_cash_collected_usd"
+    ],
+    "start_date": "2025-02-01",
+    "end_date": "2025-02-28",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "07": {
+    "action": "query",
+    "metrics": [
+      "billing_payment_volume_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "08": {
+    "action": "query",
+    "metrics": [
+      "billing_cash_collected_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  }
+}
