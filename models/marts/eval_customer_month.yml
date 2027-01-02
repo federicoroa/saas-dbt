@@ -24,7 +24,7 @@ models:
 semantic_models:
   - name: eval_customer_month
     description: Experimental monthly-only semantic model for comparing plausible business definitions. Never combine months by summing MRR balances or monthly distinct counts.
-    model: ref('fct_eval_customer_month')
+    model: ref('fct_customer_month')
     defaults:
       agg_time_dimension: lab_month
     entities:

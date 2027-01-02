@@ -86,3 +86,10 @@ The default fixture demo is synthetic and requires no cloud credentials. The exi
 ## About
 
 Built by [Federico Roa Rubinstein](https://www.linkedin.com/in/federico-roa-rubinstein/) — Analytics Engineer focused on data modeling, governed metrics, enterprise BI and AI-powered analytics.
+
+### Automated analytics reliability benchmark
+
+The [expanded evaluation](evaluations/expanded/README.md) uses production-style
+customer-month and finance lifecycle marts, 40 controlled questions, independent
+source references, executed MetricFlow validation and optional cached LLM inference.
+CI performs deterministic validation only; paid model inference is opt-in.

@@ -1,0 +1,2 @@
+# Optional for live candidate SQL scoring; inference uses Python stdlib.
+sqlglot>=26,<30

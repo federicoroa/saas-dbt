@@ -8,6 +8,7 @@ on:
       - 'macros/**'
       - 'tests/**'
       - 'evaluations/**'
+      - 'scripts/**'
       - 'analytics/**'
       - 'mcp_server/**'
       - 'dbt_project.yml'
@@ -33,7 +34,7 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: |
-          python -m pip install -r analytics/requirements.txt 'dbt-core==1.12.8' 'dbt-bigquery==1.12.5' 'dbt-metricflow[dbt-bigquery]'
+          python -m pip install -r analytics/requirements.txt -r evaluations/expanded/requirements.txt 'dbt-core==1.12.8' 'dbt-bigquery==1.12.5' 'dbt-metricflow[dbt-bigquery]'
           python -m pip check
           dbt --version
       - name: Offline query and fixture tests
@@ -53,6 +54,16 @@ jobs:
           dbt debug
           dbt parse
           dbt build --full-refresh
+      - name: Expanded 40-question independent reference validation
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          set -euo pipefail
+          python -m evaluations.run_expanded generate --provider ollama --model dry-run-only
+          python -m evaluations.run_expanded reference | tee /tmp/expanded-reference.json
+          printf '\n## Expanded benchmark: 40 reference answers\n\n```json\n' >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/expanded-reference.json >> "$GITHUB_STEP_SUMMARY"
+          printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
       - name: Live MetricFlow smoke tests
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/ci

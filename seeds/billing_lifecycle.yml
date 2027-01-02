@@ -1,0 +1,28 @@
+version: 2
+seeds:
+  - name: billing_lifecycle
+    description: Synthetic invoice lifecycle source for a billing system; one invoice, at most one successful payment. Account IDs are local to this source, not mapped to legacy SaaS customers.
+    config:
+      column_types:
+        billing_id: string
+        account_id: string
+        invoice_id: string
+        payment_id: string
+        created_date: date
+        invoice_date: date
+        due_date: date
+        paid_date: date
+        settlement_date: date
+        ledger_date: date
+        amount: numeric
+        processor_fee: numeric
+        currency: string
+        status: string
+        is_test: bool
+        is_disputed: bool
+        payment_method: string
+    columns:
+      - name: billing_id
+        tests: [unique, not_null]
+      - name: invoice_id
+        tests: [unique, not_null]

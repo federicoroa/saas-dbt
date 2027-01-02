@@ -1,0 +1,90 @@
+version: 2
+models:
+  - name: fct_billing_records
+    description: One invoice lifecycle record, with original-currency amounts and payment, settlement and ledger dates.
+    columns:
+      - name: billing_id
+        tests: [unique, not_null]
+semantic_models:
+  - name: finance_billing
+    description: Finance operations and billing analytics; each measure uses its business event date.
+    model: ref('fct_billing_records')
+    defaults:
+      agg_time_dimension: invoice_day
+    entities:
+      - name: billing_record
+        type: primary
+        expr: billing_id
+    dimensions:
+      - name: invoice_day
+        type: time
+        expr: invoice_date
+        type_params:
+          time_granularity: day
+      - name: paid_day
+        type: time
+        expr: paid_date
+        type_params:
+          time_granularity: day
+      - name: settlement_day
+        type: time
+        expr: settlement_date
+        type_params:
+          time_granularity: day
+      - name: ledger_day
+        type: time
+        expr: ledger_date
+        type_params:
+          time_granularity: day
+    measures:
+      - name: finance_invoiced_usd
+        agg: sum
+        agg_time_dimension: invoice_day
+        expr: "case when currency = 'USD' and not is_test and status != 'void' then amount else 0 end"
+      - name: finance_payment_volume_usd
+        agg: sum
+        agg_time_dimension: paid_day
+        expr: "case when currency = 'USD' and not is_test and status in ('paid', 'succeeded') then amount else 0 end"
+      - name: finance_cash_collected_usd
+        agg: sum
+        agg_time_dimension: settlement_day
+        expr: "case when currency = 'USD' and not is_test and not is_disputed and status in ('paid', 'succeeded') then net_amount else 0 end"
+      - name: finance_gross_settlement_usd
+        agg: sum
+        agg_time_dimension: settlement_day
+        expr: "case when currency = 'USD' and not is_test and not is_disputed and status in ('paid', 'succeeded') then amount else 0 end"
+      - name: finance_ledger_cash_usd
+        agg: sum
+        agg_time_dimension: ledger_day
+        expr: "case when currency = 'USD' and not is_test and not is_disputed and status in ('paid', 'succeeded') then net_amount else 0 end"
+metrics:
+  - name: finance_invoiced_usd
+    label: Billed amount
+    description: "Company billed amount: gross amount by invoice_date, USD only, exclude test records and void status; include pending, failed and disputed records. Not cash or accounting revenue."
+    type: simple
+    type_params:
+      measure: finance_invoiced_usd
+  - name: finance_payment_volume_usd
+    label: Gross payment volume
+    description: "Gross payment volume: gross amount by paid_date for paid or succeeded USD records; exclude test records but include disputed records."
+    type: simple
+    type_params:
+      measure: finance_payment_volume_usd
+  - name: finance_cash_collected_usd
+    label: Cash collected
+    description: "Company cash collected: net_amount (amount minus processor_fee) by settlement_date, paid or succeeded USD only, excluding test and disputed records."
+    type: simple
+    type_params:
+      measure: finance_cash_collected_usd
+  - name: finance_gross_settlement_usd
+    label: Gross bank settlement volume
+    description: "Gross bank settlement volume: gross amount by settlement_date, paid or succeeded USD only, excluding test and disputed records."
+    type: simple
+    type_params:
+      measure: finance_gross_settlement_usd
+  - name: finance_ledger_cash_usd
+    label: Cash posted to finance ledger
+    description: "Cash posted to the finance ledger: net_amount (amount minus processor_fee) by ledger_date, paid or succeeded USD only, excluding test and disputed records."
+    type: simple
+    type_params:
+      measure: finance_ledger_cash_usd

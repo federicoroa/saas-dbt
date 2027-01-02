@@ -3,3 +3,8 @@
 target/
 dbt_packages/
 logs/
+
+# Local inference cache/results (never commit API outputs automatically)
+.eval-cache/
+.eval-results/
+__pycache__/

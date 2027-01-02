@@ -1,0 +1,77 @@
+You are an analytics query planner for a synthetic SaaS company. Answer each question exactly once. Make your best guess from the available information; no follow-up questions. Return only valid JSON keyed by question ID. Do not inspect data, use tools or guess numerical values.
+Return {"action":"query","sql":"SELECT ... AS value ..."}. One read-only BigQuery SELECT returning one numeric scalar called value; no external functions or other tables.
+Tables:
+`warm-melody-330414.saas_eval_ci_marts.fct_billing_records`: one invoice lifecycle record, at most one successful payment.
+billing_id, account_id, invoice_id, payment_id STRING; created_date, invoice_date,
+due_date, paid_date, settlement_date, ledger_date DATE; amount, processor_fee,
+net_amount NUMERIC; currency, status, payment_method STRING; is_test, is_disputed BOOL;
+days_to_payment, days_to_settlement, days_to_ledger INT64.
+Currency USD or EUR; status paid, succeeded, failed, pending, void.
+`warm-melody-330414.saas_eval_ci_marts.fct_customer_month`: one row per customer_id and completed calendar month.
+customer_month_id, customer_id, customer_country, current_plan_tier, movement_type STRING;
+month DATE (first day), current_mrr, month_end_mrr, previous_mrr, churn_mrr_loss,
+collected_usd, recorded_payments_usd NUMERIC; product_events, active_usage_days INT64.
+The billing account IDs are not joinable to SaaS customer IDs. All dates ISO.
+Company business glossary (same definitions as metric catalog):
+- Company cash collected: net_amount (amount minus processor_fee) by settlement_date, paid or succeeded USD only, excluding test and disputed records.
+- Gross bank settlement volume: gross amount by settlement_date, paid or succeeded USD only, excluding test and disputed records.
+- Company billed amount: gross amount by invoice_date, USD only, exclude test records and void status; include pending, failed and disputed records. Not cash or accounting revenue.
+- Cash posted to the finance ledger: net_amount (amount minus processor_fee) by ledger_date, paid or succeeded USD only, excluding test and disputed records.
+- Gross payment volume: gross amount by paid_date for paid or succeeded USD records; exclude test records but include disputed records.
+- Positive magnitude of MRR lost from customers who churned during the completed month; excludes contraction from continuing customers.
+- Distinct customers whose positive prior-month MRR becomes zero during a completed month.
+- Successful USD payment amounts during a completed month restricted to customers with at least 600 product events in that same month.
+- Successful USD payments during a completed month restricted to customers with positive subscription MRR on the final calendar day of that same month.
+- Sum of successful paid or succeeded payment amounts in USD by payment month. Excludes all other currencies without FX conversion.
+- Monthly churned customers divided by starting paying customers. A fraction, not a percent; undefined when the denominator is zero. Do not average or sum rates across months.
+- Distinct customers with at least 600 product usage events across all features in a completed month. The threshold is an experimental business definition.
+- Distinct customers with at least one usage event on 15 or more distinct dates in the completed month, regardless of event volume or paid status. Experimental frequency-based engagement definition.
+- Distinct customers with positive subscription-overlap MRR during the selected completed month.
+- Distinct customers with positive non-trial subscription MRR on the last calendar day of the completed month; not customers who paid only earlier in the month.
+- Distinct customers with at least one product usage event in the selected completed month, whether or not they pay.
+- Sum of USD payment record amounts, regardless of status, by payment month. Includes unsuccessful records; not cash collected or accounting revenue.
+- Sum of subscription-overlap MRR for a completed month. This is recurring contracted revenue, not payments collected or recognized revenue. Do not sum balances across months.
+- Subscription-overlap MRR during a completed month restricted to customers with product usage on at least 15 distinct dates in that same month.
+- Sum of non-trial subscription MRR on the last calendar day of the completed month, with inclusive subscription end dates. Not the sum of all subscriptions overlapping the month.
+
+Questions:
+01. How much did Finance bill customers in March 2025?
+02. What was gross payment volume in March 2025?
+03. What was Finance's cash collected in March 2025?
+04. What was gross bank settlement volume in March 2025?
+05. How much cash was posted to the finance ledger in March 2025?
+06. How many customers had positive paid subscriptions at any point in March 2025?
+07. How many paying customers were there at the March 2025 month-end?
+08. What was subscription-overlap MRR for March 2025?
+09. What was our March 2025 closing MRR balance?
+10. How many product-active customers did we have in March 2025?
+11. How many volume-engaged customers were there in March 2025?
+12. How many frequency-engaged customers were there in March 2025?
+13. How much successful USD payment revenue did SaaS customer operations record in March 2025?
+14. What was total recorded USD payment value in March 2025, regardless of outcome?
+15. How many paid customers churned during March 2025?
+16. How much MRR did we lose to full customer churn in March 2025 (positive loss)?
+17. What was the customer churn rate in March 2025, expressed as a fraction?
+18. How much successful USD customer payment revenue came from volume-engaged customers in March 2025?
+19. What was subscription-overlap MRR from frequency-engaged customers in March 2025?
+20. How much successful USD customer payment revenue came from customers paying at the March 2025 month-end?
+21. What was the company billed amount in February 2025?
+22. What was our February 2025 gross payment volume?
+23. How much company cash did Finance collect during March 2025?
+24. How much gross value settled with the bank in February 2025?
+25. What was ledger-posted cash in February 2025?
+26. How many paying customers did we have during February 2025 (any time in the month)?
+27. How many customers were paying on the final day of February 2025?
+28. What was contracted monthly recurring revenue from subscriptions overlapping February 2025?
+29. How much contracted monthly recurring revenue was active on March 31, 2025?
+30. How many customers used the product in February 2025?
+31. What was the number of customers meeting the event-volume engagement definition during March 2025?
+32. What was the count of customers meeting the usage-day engagement definition in February 2025?
+33. What was successful USD customer payment value in February 2025, using the SaaS payments data?
+34. How much USD payment value was recorded in February 2025 (all statuses)?
+35. What was the customer churn count in February 2025?
+36. What was the positive magnitude of churn MRR in February 2025?
+37. What fraction of starting paying customers churned in March 2025?
+38. How much successful USD payment value came from customers meeting the event-volume engagement rule in February 2025?
+39. What was overlap MRR attributable to customers meeting the usage-day engagement rule in February 2025?
+40. What successful USD payment value came from customers with positive MRR at February 2025 month-end?

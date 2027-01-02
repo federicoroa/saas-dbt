@@ -1,0 +1,25 @@
+version: 2
+models:
+  - name: fct_customer_month
+    description: Customer-month analytical fact combining contracted recurring revenue, monthly payment amounts, usage frequency and volume. Current customer attributes are not historical snapshots. Only completed months. MRR is non-additive across time.
+    columns:
+      - name: customer_month_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: current_mrr
+        description: Sum of non-trial subscriptions overlapping the month; inclusive end dates.
+        tests: [not_null]
+      - name: month_end_mrr
+        description: Sum of non-trial subscriptions active on the final calendar day.
+        tests: [not_null]
+      - name: product_events
+        description: Sum of product usage counts across features.
+      - name: active_usage_days
+        description: Distinct dates with at least one positive feature-level usage count.
+      - name: collected_usd
+        description: Successful USD payment amounts by payment date; not net bank settlements.
+      - name: recorded_payments_usd
+        description: All USD payment records by payment date regardless of status.
