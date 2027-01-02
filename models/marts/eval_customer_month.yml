@@ -1,0 +1,126 @@
+version: 2
+models:
+  - name: fct_eval_customer_month
+    description: One row per customer and completed calendar month with recurring MRR, product events and successful USD payments. Country and plan tier are current customer attributes, not historical snapshots.
+    columns:
+      - name: customer_month_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: month
+        tests: [not_null]
+      - name: current_mrr
+        tests: [not_null]
+      - name: product_events
+        tests: [not_null]
+      - name: collected_usd
+        tests: [not_null]
+semantic_models:
+  - name: eval_customer_month
+    description: Experimental monthly-only semantic model for comparing plausible business definitions. Never combine months by summing MRR balances or monthly distinct counts.
+    model: ref('fct_eval_customer_month')
+    defaults:
+      agg_time_dimension: lab_month
+    entities:
+      - name: lab_customer_month
+        type: primary
+        expr: customer_month_id
+    dimensions:
+      - name: lab_month
+        type: time
+        expr: month
+        type_params:
+          time_granularity: month
+      - name: customer_country
+        type: categorical
+      - name: current_plan_tier
+        type: categorical
+    measures:
+      - name: lab_paying_customers
+        description: "Distinct customers with positive subscription-overlap MRR during the selected completed month."
+        agg: count_distinct
+        expr: "case when current_mrr > 0 then customer_id end"
+      - name: lab_product_active_customers
+        description: "Distinct customers with at least one product usage event in the selected completed month, whether or not they pay."
+        agg: count_distinct
+        expr: "case when product_events > 0 then customer_id end"
+      - name: lab_engaged_customers
+        description: "Distinct customers with at least 100 product usage events across all features in a completed month. The threshold is an experimental business definition."
+        agg: count_distinct
+        expr: "case when product_events >= 100 then customer_id end"
+      - name: lab_recurring_revenue
+        description: "Sum of subscription-overlap MRR for a completed month. This is recurring contracted revenue, not payments collected or recognized revenue. Do not sum balances across months."
+        agg: sum
+        expr: "current_mrr"
+      - name: lab_collected_revenue_usd
+        description: "Sum of successful paid or succeeded payment amounts in USD by payment month. Excludes all other currencies without FX conversion."
+        agg: sum
+        expr: "collected_usd"
+      - name: lab_churned_customers
+        description: "Distinct customers whose positive prior-month MRR becomes zero during a completed month."
+        agg: count_distinct
+        expr: "case when movement_type = 'churn' then customer_id end"
+      - name: lab_starting_paying_customers
+        description: "Distinct customers with positive previous-month MRR. Monthly denominator for customer churn rate."
+        agg: count_distinct
+        expr: "case when previous_mrr > 0 then customer_id end"
+      - name: lab_churn_mrr_loss
+        description: "Positive magnitude of MRR lost from customers who churned during the completed month; excludes contraction from continuing customers."
+        agg: sum
+        expr: "churn_mrr_loss"
+metrics:
+  - name: lab_paying_customers
+    label: "Paying Customers"
+    description: "Distinct customers with positive subscription-overlap MRR during the selected completed month."
+    type: simple
+    type_params:
+      measure: lab_paying_customers
+  - name: lab_product_active_customers
+    label: "Product Active Customers"
+    description: "Distinct customers with at least one product usage event in the selected completed month, whether or not they pay."
+    type: simple
+    type_params:
+      measure: lab_product_active_customers
+  - name: lab_engaged_customers
+    label: "Engaged Customers"
+    description: "Distinct customers with at least 100 product usage events across all features in a completed month. The threshold is an experimental business definition."
+    type: simple
+    type_params:
+      measure: lab_engaged_customers
+  - name: lab_recurring_revenue
+    label: "Recurring Revenue (MRR)"
+    description: "Sum of subscription-overlap MRR for a completed month. This is recurring contracted revenue, not payments collected or recognized revenue. Do not sum balances across months."
+    type: simple
+    type_params:
+      measure: lab_recurring_revenue
+  - name: lab_collected_revenue_usd
+    label: "Collected Revenue (USD)"
+    description: "Sum of successful paid or succeeded payment amounts in USD by payment month. Excludes all other currencies without FX conversion."
+    type: simple
+    type_params:
+      measure: lab_collected_revenue_usd
+  - name: lab_churned_customers
+    label: "Churned Customers"
+    description: "Distinct customers whose positive prior-month MRR becomes zero during a completed month."
+    type: simple
+    type_params:
+      measure: lab_churned_customers
+  - name: lab_starting_paying_customers
+    label: "Starting Paying Customers"
+    description: "Distinct customers with positive previous-month MRR. Monthly denominator for customer churn rate."
+    type: simple
+    type_params:
+      measure: lab_starting_paying_customers
+  - name: lab_churn_mrr_loss
+    label: "Churn Revenue Lost"
+    description: "Positive magnitude of MRR lost from customers who churned during the completed month; excludes contraction from continuing customers."
+    type: simple
+    type_params:
+      measure: lab_churn_mrr_loss
+  - name: lab_customer_churn_rate
+    label: Customer Churn Rate
+    description: Monthly churned customers divided by starting paying customers. A fraction, not a percent; undefined when the denominator is zero. Do not average or sum rates across months.
+    type: ratio
+    type_params:
+      numerator: lab_churned_customers
+      denominator: lab_starting_paying_customers

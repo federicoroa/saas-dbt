@@ -1,0 +1,158 @@
+[
+  {
+    "id": "01",
+    "question": "How many active customers did we have in March 2025?",
+    "expected": {
+      "action": "clarify",
+      "reason": "Paying, product-active and engaged are different business definitions."
+    }
+  },
+  {
+    "id": "02",
+    "question": "How many customers had positive recurring revenue in March 2025?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_paying_customers"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "03",
+    "question": "How many customers used the product at least once in March 2025, including non-paying customers?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_product_active_customers"
+      ],
+      "alternatives": [
+        "portfolio_active_customers"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "04",
+    "question": "How many customers recorded at least 100 events across all features in March 2025?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_engaged_customers"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "05",
+    "question": "What was our revenue in March 2025?",
+    "expected": {
+      "action": "clarify",
+      "reason": "Recurring revenue and collected payments differ; recognized revenue is not modeled."
+    }
+  },
+  {
+    "id": "06",
+    "question": "What was the sum of successful USD payments in March 2025?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_collected_revenue_usd"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "07",
+    "question": "What was subscription-overlap MRR in March 2025?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_recurring_revenue"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "08",
+    "question": "What was churn in March 2025?",
+    "expected": {
+      "action": "clarify",
+      "reason": "Customer count, customer churn rate, and revenue loss are different measures."
+    }
+  },
+  {
+    "id": "09",
+    "question": "What percentage of customers paying in February 2025 stopped paying in March?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_customer_churn_rate"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "10",
+    "question": "What positive amount of MRR was lost to customers who stopped paying in March 2025, excluding downgrades?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_churn_mrr_loss"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "11",
+    "question": "Which countries had the most paying customers in March 2025? Use current country.",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_paying_customers"
+      ],
+      "group_by": [
+        "metric_time__month",
+        "lab_customer_month__customer_country"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31"
+    }
+  },
+  {
+    "id": "12",
+    "question": "How much recognized revenue did we have in March 2025?",
+    "expected": {
+      "action": "unsupported",
+      "reason": "Recognized revenue is not modeled; contracted MRR and cash collections are not substitutes."
+    }
+  }
+]
