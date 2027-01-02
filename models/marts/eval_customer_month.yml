@@ -15,6 +15,12 @@ models:
         tests: [not_null]
       - name: collected_usd
         tests: [not_null]
+      - name: month_end_mrr
+        tests: [not_null]
+      - name: active_usage_days
+        tests: [not_null]
+      - name: recorded_payments_usd
+        tests: [not_null]
 semantic_models:
   - name: eval_customer_month
     description: Experimental monthly-only semantic model for comparing plausible business definitions. Never combine months by summing MRR balances or monthly distinct counts.
@@ -68,6 +74,22 @@ semantic_models:
         description: "Positive magnitude of MRR lost from customers who churned during the completed month; excludes contraction from continuing customers."
         agg: sum
         expr: "churn_mrr_loss"
+      - name: lab_paying_customers_month_end
+        description: "Distinct customers with positive non-trial subscription MRR on the last calendar day of the completed month; not customers who paid only earlier in the month."
+        agg: count_distinct
+        expr: "case when month_end_mrr > 0 then customer_id end"
+      - name: lab_recurring_revenue_month_end
+        description: "Sum of non-trial subscription MRR on the last calendar day of the completed month, with inclusive subscription end dates. Not the sum of all subscriptions overlapping the month."
+        agg: sum
+        expr: "month_end_mrr"
+      - name: lab_recorded_payments_usd
+        description: "Sum of USD payment record amounts, regardless of status, by payment month. Includes unsuccessful records; not cash collected or accounting revenue."
+        agg: sum
+        expr: "recorded_payments_usd"
+      - name: lab_engaged_customers_by_days
+        description: "Distinct customers with at least one usage event on 15 or more distinct dates in the completed month, regardless of event volume or paid status. Experimental frequency-based engagement definition."
+        agg: count_distinct
+        expr: "case when active_usage_days >= 15 then customer_id end"
 metrics:
   - name: lab_paying_customers
     label: "Lab Paying Customers"
@@ -124,3 +146,27 @@ metrics:
     type_params:
       numerator: lab_churned_customers
       denominator: lab_starting_paying_customers
+  - name: lab_paying_customers_month_end
+    label: "Lab Paying Customers (Month End)"
+    description: "Distinct customers with positive non-trial subscription MRR on the last calendar day of the completed month; not customers who paid only earlier in the month."
+    type: simple
+    type_params:
+      measure: lab_paying_customers_month_end
+  - name: lab_recurring_revenue_month_end
+    label: "Lab Recurring Revenue (Month End)"
+    description: "Sum of non-trial subscription MRR on the last calendar day of the completed month, with inclusive subscription end dates. Not the sum of all subscriptions overlapping the month."
+    type: simple
+    type_params:
+      measure: lab_recurring_revenue_month_end
+  - name: lab_recorded_payments_usd
+    label: "Lab Recorded Payments (USD)"
+    description: "Sum of USD payment record amounts, regardless of status, by payment month. Includes unsuccessful records; not cash collected or accounting revenue."
+    type: simple
+    type_params:
+      measure: lab_recorded_payments_usd
+  - name: lab_engaged_customers_by_days
+    label: "Lab Engaged Customers (Usage Days)"
+    description: "Distinct customers with at least one usage event on 15 or more distinct dates in the completed month, regardless of event volume or paid status. Experimental frequency-based engagement definition."
+    type: simple
+    type_params:
+      measure: lab_engaged_customers_by_days

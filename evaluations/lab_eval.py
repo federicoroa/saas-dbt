@@ -14,11 +14,21 @@ SOURCES = (
 )
 
 
-def cases():
-    return json.loads((PREFIX / "lab_cases.json").read_text())
+SUITES = ("baseline", "ambiguity")
+NEW_METRICS = {
+    "lab_paying_customers_month_end",
+    "lab_recurring_revenue_month_end",
+    "lab_recorded_payments_usd",
+    "lab_engaged_customers_by_days",
+}
 
 
-def catalog():
+def cases(suite="baseline"):
+    filename = "lab_cases.json" if suite == "baseline" else "ambiguity_cases.json"
+    return json.loads((PREFIX / filename).read_text())
+
+
+def catalog(suite="baseline"):
     metrics = {}
     for source in SOURCES:
         doc = yaml.safe_load((ROOT / source).read_text())
@@ -27,10 +37,12 @@ def catalog():
             if name in metrics:
                 raise ValueError(f"Duplicate metric: {name}")
             metrics[name] = metric["description"]
+    if suite == "baseline":
+        return {k: v for k, v in metrics.items() if k not in NEW_METRICS}
     return metrics
 
 
-def prompt():
+def prompt(suite="baseline"):
     lines = [
         "You are a query planner for a synthetic SaaS analytics system.",
         "Return only a JSON object keyed by question ID, with one decision per question.",
@@ -54,9 +66,9 @@ def prompt():
         "",
         "Available metrics:",
     ]
-    lines += [f"- {name}: {description}" for name, description in sorted(catalog().items())]
+    lines += [f"- {name}: {description}" for name, description in sorted(catalog(suite).items())]
     lines += ["", "Questions:"]
-    lines += [f'{c["id"]}. {c["question"]}' for c in cases()]
+    lines += [f'{c["id"]}. {c["question"]}' for c in cases(suite)]
     return "\n".join(lines) + "\n"
 
 
@@ -98,11 +110,11 @@ def compare(actual, expected):
     return None
 
 
-def score(answers):
-    reference = cases()
+def score(answers, suite="baseline"):
+    reference = cases(suite)
     ids = {case["id"] for case in reference}
     if not isinstance(answers, dict) or set(answers) != ids:
-        raise ValueError("Response must contain exactly the 12 question IDs")
+        raise ValueError("Response must contain exactly the expected question IDs")
     results = []
     categories = {}
     for case in reference:
@@ -130,16 +142,17 @@ def reject_duplicate_keys(pairs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument("--suite", choices=SUITES, default="baseline")
     sub.add_parser("prompt")
     grade = sub.add_parser("score")
     grade.add_argument("response", type=Path)
     args = parser.parse_args()
     if args.command == "prompt":
-        print(prompt(), end="")
+        print(prompt(args.suite), end="")
     else:
         try:
             answers = json.loads(args.response.read_text(), object_pairs_hook=reject_duplicate_keys)
-            result = score(answers)
+            result = score(answers, args.suite)
         except (ValueError, OSError) as exc:
             parser.exit(2, f"Invalid response: {exc}\n")
         print(json.dumps(result, indent=2))

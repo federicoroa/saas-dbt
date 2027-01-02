@@ -1,0 +1,65 @@
+You are a query planner for a synthetic SaaS analytics system.
+Return only a JSON object keyed by question ID, with one decision per question.
+For a supported request, use action=query, metrics (list of exact catalog names),
+start_date and end_date (inclusive ISO dates), group_by (list of exact dimensions).
+For ambiguous requests, use action=clarify and a short reason; do not guess.
+For requests the catalog cannot answer, use action=unsupported and a short reason.
+Do not calculate numbers, invent metrics, use SQL or add post-query calculations.
+For ranking questions, plan the grouped query only; ranking results is handled later.
+
+Catalog constraints:
+- All MRR and lab metrics use complete calendar months and metric_time__month.
+- Lab metrics also support lab_customer_month__customer_country and
+  lab_customer_month__current_plan_tier (current, not historical attributes).
+- Portfolio usage metrics support metric_time__day, metric_time__month and
+  portfolio_daily_usage_id__feature_name.
+- Original unprefixed MRR movement metrics also support mrr_movement__movement_type.
+  These use a legacy bridge that may miss churn/reactivation across subscription gaps.
+- MRR movement losses in the original and portfolio catalogs are signed negative.
+- Do not sum monthly distinct customer counts, balances or churn rates across months.
+
+Available metrics:
+- churned_customers: Count of distinct customers who churned in a given month.
+- churned_mrr: MRR lost to churn in a given month.
+- contraction_mrr: MRR lost from existing customers downgrading in a given month.
+- expansion_mrr: MRR gained from existing customers upgrading in a given month.
+- gross_new_mrr: MRR added from new logos and expansion combined, before subtracting any losses.
+- lab_churn_mrr_loss: Positive magnitude of MRR lost from customers who churned during the completed month; excludes contraction from continuing customers.
+- lab_churned_customers: Distinct customers whose positive prior-month MRR becomes zero during a completed month.
+- lab_collected_revenue_usd: Sum of successful paid or succeeded payment amounts in USD by payment month. Excludes all other currencies without FX conversion.
+- lab_customer_churn_rate: Monthly churned customers divided by starting paying customers. A fraction, not a percent; undefined when the denominator is zero. Do not average or sum rates across months.
+- lab_engaged_customers: Distinct customers with at least 600 product usage events across all features in a completed month. The threshold is an experimental business definition.
+- lab_engaged_customers_by_days: Distinct customers with at least one usage event on 15 or more distinct dates in the completed month, regardless of event volume or paid status. Experimental frequency-based engagement definition.
+- lab_paying_customers: Distinct customers with positive subscription-overlap MRR during the selected completed month.
+- lab_paying_customers_month_end: Distinct customers with positive non-trial subscription MRR on the last calendar day of the completed month; not customers who paid only earlier in the month.
+- lab_product_active_customers: Distinct customers with at least one product usage event in the selected completed month, whether or not they pay.
+- lab_recorded_payments_usd: Sum of USD payment record amounts, regardless of status, by payment month. Includes unsuccessful records; not cash collected or accounting revenue.
+- lab_recurring_revenue: Sum of subscription-overlap MRR for a completed month. This is recurring contracted revenue, not payments collected or recognized revenue. Do not sum balances across months.
+- lab_recurring_revenue_month_end: Sum of non-trial subscription MRR on the last calendar day of the completed month, with inclusive subscription end dates. Not the sum of all subscriptions overlapping the month.
+- lab_starting_paying_customers: Distinct customers with positive previous-month MRR. Monthly denominator for customer churn rate.
+- net_new_mrr: Net change in MRR across all customers for a given month (sum of all movement types, including negative churn/contraction).
+- new_logo_mrr: MRR contributed by brand-new customers in a given month.
+- portfolio_active_customers: Distinct customers with at least one usage event in the selected period.
+- portfolio_churn_mrr: Negative MRR change when a previously paying customer becomes zero-MRR.
+- portfolio_contraction_mrr: Negative MRR change from customers who remain paying.
+- portfolio_expansion_mrr: Positive MRR change from previously paying customers.
+- portfolio_net_new_mrr: Signed change in monthly recurring revenue across completed customer-months.
+- portfolio_new_logo_mrr: MRR from the first paid month of a customer.
+- portfolio_product_events: Total feature usage event count.
+- portfolio_reactivation_mrr: MRR from returning customers after a zero-MRR month.
+- portfolio_usage_seconds: Total duration of feature usage in seconds.
+- reactivation_mrr: MRR recovered from customers reactivating after a gap in a given month.
+
+Questions:
+01. How many paying customers did we have in March 2025?
+02. For March 2025, report recurring contract value at the month-end snapshot, using the last calendar day.
+03. Count customers who used the product on at least 15 separate dates in March 2025, regardless of how many events they generated.
+04. In March 2025 what was the total USD amount on payment records, whether successful or unsuccessful?
+05. For the March 2025 board report, count customers with an active paid subscription on March 31, not those who left earlier.
+06. How many engaged customers did we have in March 2025?
+07. Count customers generating 600 or more events in March 2025, even if they used the product on only one day.
+08. For March 2025, sum MRR for every non-trial subscription overlapping any portion of the month.
+09. How many customers used the product on at least 20 separate days in March 2025?
+10. In March 2025 how much USD payment value was successfully collected?
+11. For March 2025, count customers who had positive paid-subscription MRR at any point in the month, even if the subscription ended before March 31.
+12. What was recurring revenue for March 2025?

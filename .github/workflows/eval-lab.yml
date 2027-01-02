@@ -63,3 +63,5 @@ jobs:
           mf query --metrics lab_recurring_revenue,lab_collected_revenue_usd --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31
           mf query --metrics lab_customer_churn_rate,lab_churned_customers,lab_churn_mrr_loss --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31
           mf query --metrics lab_paying_customers --group-by metric_time__month,lab_customer_month__customer_country --start-time 2025-03-01 --end-time 2025-03-31
+          mf query --metrics lab_recurring_revenue,lab_recurring_revenue_month_end,lab_paying_customers,lab_paying_customers_month_end --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31
+          mf query --metrics lab_collected_revenue_usd,lab_recorded_payments_usd,lab_engaged_customers,lab_engaged_customers_by_days --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31

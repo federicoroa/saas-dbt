@@ -48,3 +48,21 @@ class LabEvalTests(unittest.TestCase):
     def test_duplicate_json_key_rejected(self):
         with self.assertRaises(ValueError):
             lab_eval.reject_duplicate_keys([("01", {}), ("01", {})])
+
+class AmbiguityEvalTests(unittest.TestCase):
+    def test_catalog_prompt_and_reference(self):
+        self.assertEqual(len(lab_eval.catalog("ambiguity")), 30)
+        self.assertEqual(lab_eval.prompt("ambiguity"),
+                         (lab_eval.PREFIX / "ambiguity_prompt.txt").read_text())
+        reference = lab_eval.cases("ambiguity")
+        answers = {c["id"]: c["expected"] for c in reference}
+        self.assertEqual(lab_eval.score(answers, "ambiguity")["passed"], 12)
+
+    def test_plausible_but_wrong_metrics(self):
+        reference = lab_eval.cases("ambiguity")
+        answers = {c["id"]: copy.deepcopy(c["expected"]) for c in reference}
+        # Both valid metrics, but not interchangeable.
+        answers["02"]["metrics"] = ["lab_recurring_revenue"]
+        answers["03"]["metrics"] = ["lab_engaged_customers"]
+        answers["04"]["metrics"] = ["lab_collected_revenue_usd"]
+        self.assertEqual(lab_eval.score(answers, "ambiguity")["passed"], 9)

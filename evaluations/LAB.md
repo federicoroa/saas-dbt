@@ -56,3 +56,31 @@ CI verifies the model grain, null constraints, reconciliation to source mart
 totals and live MetricFlow queries. The new definitions are isolated in BigQuery
 evaluation datasets; no deployment to the portfolio MCP or dashboard datasets.
 
+
+## Extended ambiguity suite
+
+The original 26-metric benchmark remains reproducible. The extended 30-metric
+catalog adds four measures backed by three extra columns in the same customer-month
+mart. No new fact or grain is needed.
+
+| New column | Competing interpretation |
+| -- | -- |
+| month_end_mrr | MRR on the last day vs. any subscription overlapping the month |
+| recorded_payments_usd | All USD payment record amounts vs. successful USD collections |
+| active_usage_days | At least 15 distinct usage dates vs. at least 600 usage events |
+
+Month-end MRR follows the existing non-trial and inclusive end-date convention.
+Recorded payment value is not invoice revenue; unsuccessful records are included.
+The two engagement thresholds are illustrative business policies, not industry
+standards. All extra aggregations occur before the final customer-month join.
+
+Copy `ambiguity_prompt.txt` to a fresh chat and save its response as JSON.
+Generate and grade with:
+
+    python -m evaluations.lab_eval --suite ambiguity prompt
+    python -m evaluations.lab_eval --suite ambiguity score response.json
+
+The new 12-question suite mixes explicit definitions with ambiguous and unsupported
+requests, and checks wrong-but-executable metric choices. It is a separate suite,
+so its accuracy is not a controlled comparison against the original 12 questions.
+CI independently reconciles the three new columns and executes the competing metrics.

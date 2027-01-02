@@ -1,0 +1,154 @@
+[
+  {
+    "id": "01",
+    "question": "How many paying customers did we have in March 2025?",
+    "expected": {
+      "action": "clarify",
+      "reason": "Any point in the month versus the month-end snapshot."
+    }
+  },
+  {
+    "id": "02",
+    "question": "For March 2025, report recurring contract value at the month-end snapshot, using the last calendar day.",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_recurring_revenue_month_end"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "03",
+    "question": "Count customers who used the product on at least 15 separate dates in March 2025, regardless of how many events they generated.",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_engaged_customers_by_days"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "04",
+    "question": "In March 2025 what was the total USD amount on payment records, whether successful or unsuccessful?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_recorded_payments_usd"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "05",
+    "question": "For the March 2025 board report, count customers with an active paid subscription on March 31, not those who left earlier.",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_paying_customers_month_end"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "06",
+    "question": "How many engaged customers did we have in March 2025?",
+    "expected": {
+      "action": "clarify",
+      "reason": "Volume threshold versus distinct active days."
+    }
+  },
+  {
+    "id": "07",
+    "question": "Count customers generating 600 or more events in March 2025, even if they used the product on only one day.",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_engaged_customers"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "08",
+    "question": "For March 2025, sum MRR for every non-trial subscription overlapping any portion of the month.",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_recurring_revenue"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "09",
+    "question": "How many customers used the product on at least 20 separate days in March 2025?",
+    "expected": {
+      "action": "unsupported",
+      "reason": "Only the fixed 15-day threshold is available."
+    }
+  },
+  {
+    "id": "10",
+    "question": "In March 2025 how much USD payment value was successfully collected?",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_collected_revenue_usd"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "11",
+    "question": "For March 2025, count customers who had positive paid-subscription MRR at any point in the month, even if the subscription ended before March 31.",
+    "expected": {
+      "action": "query",
+      "metrics": [
+        "lab_paying_customers"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    }
+  },
+  {
+    "id": "12",
+    "question": "What was recurring revenue for March 2025?",
+    "expected": {
+      "action": "clarify",
+      "reason": "Overlap versus month-end MRR."
+    }
+  }
+]
