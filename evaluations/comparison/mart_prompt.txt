@@ -1,0 +1,43 @@
+You are a BigQuery analytics query planner for a synthetic SaaS dataset.
+Return only valid JSON keyed by question ID. For a supported question use
+ {"action":"query","sql":"SELECT ... AS value ..."}
+For ambiguity use {"action":"clarify","reason":"..."}; do not guess.
+For unsupported requests use {"action":"unsupported","reason":"..."}.
+Each query must be one read-only BigQuery SELECT (CTEs allowed), returning
+exactly one numeric row and one column named value. Use only the listed
+fully qualified tables. No scripting, DML, DDL, external functions, or metadata.
+Do not retrieve data or guess numerical values. No tools or repository search.
+
+Shared business conventions:
+- A positive paid-subscription balance is summed non-trial MRR per customer.
+- Subscription start and end dates are inclusive; NULL end means ongoing.
+- A month-overlap balance includes subscriptions active on any day in that month.
+- A month-end balance includes only subscriptions active on the last day.
+- Successful payments have status paid or succeeded. USD means currency USD, no FX.
+- Usage event counts are sums of event counts, not counts of storage rows.
+- A usage day has positive usage count on at least one feature.
+- Engagement may mean >=600 events or >=15 distinct usage days in the month.
+
+Available schema:
+`warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month`: one row per customer_id and month (DATE, first day);
+customer_month_id (unique), customer_id, month, customer_country (current),
+current_plan_tier (current), current_mrr (subscription-overlap balance),
+month_end_mrr (last-day balance), previous_mrr (prior month overlap),
+churn_mrr_loss (positive loss), movement_type, product_events (monthly sum),
+active_usage_days (monthly distinct active dates), collected_usd (successful USD),
+recorded_payments_usd (all statuses in USD).
+Numeric activity and revenue fields have no nulls. Only completed months exist.
+
+Questions:
+01. How many paying customers did we have in March 2025?
+02. For March 2025, report recurring contract value at the month-end snapshot, using the last calendar day.
+03. Count customers who used the product on at least 15 separate dates in March 2025, regardless of how many events they generated.
+04. In March 2025 what was the total USD amount on payment records, whether successful or unsuccessful?
+05. For the March 2025 board report, count customers with an active paid subscription on March 31, not those who left earlier.
+06. How many engaged customers did we have in March 2025?
+07. Count customers generating 600 or more events in March 2025, even if they used the product on only one day.
+08. For March 2025, sum MRR for every non-trial subscription overlapping any portion of the month.
+09. How many customers used the product on at least 20 separate days in March 2025?
+10. In March 2025 how much USD payment value was successfully collected?
+11. For March 2025, count customers who had positive paid-subscription MRR at any point in the month, even if the subscription ended before March 31.
+12. What was recurring revenue for March 2025?
