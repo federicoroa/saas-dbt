@@ -42,7 +42,7 @@
   },
   {
     "id": "04",
-    "question": "How many customers recorded at least 100 events across all features in March 2025?",
+    "question": "How many customers recorded at least 600 events across all features in March 2025?",
     "expected": {
       "action": "query",
       "metrics": [

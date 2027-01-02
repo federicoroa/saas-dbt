@@ -13,14 +13,14 @@ It does not change the original models, nine portfolio metrics or public MCP ser
 5. Join current customer country and plan tier; these are not historical attributes.
 
 All months are completed. MRR uses subscription overlap, not strict month-end
-contract value or recognized revenue. Define engagement here as 100 events/month
+contract value or recognized revenue. Define engagement here as 600 events/month
 (a deliberately chosen business rule). USD collections excludes other currencies.
 
 ## Metric families
 
 | Concept | Competing definitions |
 | -- | -- |
-| Active customers | Paying, product active (>= 1 event), engaged (>= 100 events) |
+| Active customers | Paying, product active (>= 1 event), engaged (>= 600 events) |
 | Revenue | Recurring MRR vs successful USD collections |
 | Churn | Customer count, monthly customer churn rate, positive MRR loss |
 
