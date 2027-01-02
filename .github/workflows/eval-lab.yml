@@ -88,3 +88,18 @@ jobs:
       - name: dbt mart SQL 12 of 12
         if: steps.compare.outputs.mart_passed == '12'
         run: echo "All mart SQL answers matched the reference"
+      - name: Hard benchmark reference checks
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          set -euo pipefail
+          python -m evaluations.hard_eval reference
+          for mode in raw mart semantic; do
+            response="evaluations/hard/reviewed_${mode}.json"
+            if [ -f "$response" ]; then
+              python -m evaluations.hard_eval score-reviewed "$mode" "$response" | tee "/tmp/hard-${mode}.json"
+              printf '\n## Hard %s benchmark\n\n```json\n' "$mode" >> "$GITHUB_STEP_SUMMARY"
+              cat "/tmp/hard-${mode}.json" >> "$GITHUB_STEP_SUMMARY"
+              printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done

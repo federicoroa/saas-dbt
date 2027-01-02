@@ -119,12 +119,12 @@ def governed_reference(gold):
     return results
 
 
-def execute_reviewed(client, sql, mode):
+def execute_reviewed(client, sql, mode, allowed_tables=None):
     """Require prior review, then verify statement type and source tables."""
     from google.cloud import bigquery
     if not isinstance(sql, str) or not sql.strip() or len(sql) > 20000:
         raise ValueError("Invalid SQL string")
-    allowed = RAW_TABLES if mode == "raw" else {MART}
+    allowed = allowed_tables if allowed_tables is not None else (RAW_TABLES if mode == "raw" else {MART})
     dry = bigquery.QueryJobConfig(dry_run=True, use_query_cache=False,
                                   use_legacy_sql=False, maximum_bytes_billed=LIMIT)
     job = client.query(sql, job_config=dry, location="US")

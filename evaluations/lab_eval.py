@@ -15,6 +15,11 @@ SOURCES = (
 
 
 SUITES = ("baseline", "ambiguity")
+HARD_METRICS = {
+    "lab_collected_revenue_engaged_usd",
+    "lab_recurring_revenue_engaged_by_days",
+    "lab_collected_revenue_month_end_payers_usd",
+}
 NEW_METRICS = {
     "lab_paying_customers_month_end",
     "lab_recurring_revenue_month_end",
@@ -37,9 +42,10 @@ def catalog(suite="baseline"):
             if name in metrics:
                 raise ValueError(f"Duplicate metric: {name}")
             metrics[name] = metric["description"]
-    if suite == "baseline":
-        return {k: v for k, v in metrics.items() if k not in NEW_METRICS}
-    return metrics
+    if suite == "hard":
+        return metrics
+    excluded = HARD_METRICS | (NEW_METRICS if suite == "baseline" else set())
+    return {k: v for k, v in metrics.items() if k not in excluded}
 
 
 def prompt(suite="baseline"):

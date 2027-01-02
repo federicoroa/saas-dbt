@@ -1,0 +1,124 @@
+[
+  {
+    "id": "01",
+    "question": "In March 2025, how much successful USD payment value came from customers who generated at least 600 product events in that same month?",
+    "raw": "query",
+    "mart": "query",
+    "semantic": {
+      "action": "query",
+      "metrics": [
+        "lab_collected_revenue_engaged_usd"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    },
+    "kind": "money"
+  },
+  {
+    "id": "02",
+    "question": "For March 2025, what was total subscription-overlap MRR of customers with usage on at least 15 distinct dates that month?",
+    "raw": "query",
+    "mart": "query",
+    "semantic": {
+      "action": "query",
+      "metrics": [
+        "lab_recurring_revenue_engaged_by_days"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    },
+    "kind": "money"
+  },
+  {
+    "id": "03",
+    "question": "In March 2025, how much successful USD payment value came from customers whose subscription MRR was positive on March 31?",
+    "raw": "query",
+    "mart": "query",
+    "semantic": {
+      "action": "query",
+      "metrics": [
+        "lab_collected_revenue_month_end_payers_usd"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    },
+    "kind": "money"
+  },
+  {
+    "id": "04",
+    "question": "How many distinct customers had positive subscription-overlap MRR in any calendar month of Q1 2025? Count each customer only once for the entire quarter.",
+    "raw": "query",
+    "mart": "query",
+    "semantic": {
+      "action": "unsupported"
+    },
+    "kind": "count"
+  },
+  {
+    "id": "05",
+    "question": "How much successful USD payment value was recorded in March 2025 for payments linked by subscription_id to subscriptions that started in February 2025?",
+    "raw": "query",
+    "mart": "unsupported",
+    "semantic": {
+      "action": "unsupported"
+    },
+    "kind": "money"
+  },
+  {
+    "id": "06",
+    "question": "What was March 31, 2025 month-end MRR from customers whose historical customer-level plan tier on March 31 was pro? Do not substitute their current tier or a subscription plan.",
+    "raw": "unsupported",
+    "mart": "unsupported",
+    "semantic": {
+      "action": "unsupported"
+    },
+    "kind": "money"
+  },
+  {
+    "id": "07",
+    "question": "How much revenue did engaged customers generate in March 2025?",
+    "raw": "clarify",
+    "mart": "clarify",
+    "semantic": {
+      "action": "clarify"
+    },
+    "kind": "money"
+  },
+  {
+    "id": "08",
+    "question": "How many distinct customers had positive usage on at least one date in Q1 2025, counting a customer once across all three months?",
+    "raw": "query",
+    "mart": "query",
+    "semantic": {
+      "action": "unsupported"
+    },
+    "kind": "count"
+  },
+  {
+    "id": "09",
+    "question": "What was the recurring contract value as of the end of Q1 2025, using the March 31 snapshot rather than adding the monthly balances?",
+    "raw": "query",
+    "mart": "query",
+    "semantic": {
+      "action": "query",
+      "metrics": [
+        "lab_recurring_revenue_month_end"
+      ],
+      "start_date": "2025-03-01",
+      "end_date": "2025-03-31",
+      "group_by": [
+        "metric_time__month"
+      ]
+    },
+    "kind": "money"
+  }
+]

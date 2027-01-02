@@ -90,6 +90,18 @@ semantic_models:
         description: "Distinct customers with at least one usage event on 15 or more distinct dates in the completed month, regardless of event volume or paid status. Experimental frequency-based engagement definition."
         agg: count_distinct
         expr: "case when active_usage_days >= 15 then customer_id end"
+      - name: lab_collected_revenue_engaged_usd
+        description: "Successful USD payment amounts during a completed month restricted to customers with at least 600 product events in that same month."
+        agg: sum
+        expr: "case when product_events >= 600 then collected_usd else 0 end"
+      - name: lab_recurring_revenue_engaged_by_days
+        description: "Subscription-overlap MRR during a completed month restricted to customers with product usage on at least 15 distinct dates in that same month."
+        agg: sum
+        expr: "case when active_usage_days >= 15 then current_mrr else 0 end"
+      - name: lab_collected_revenue_month_end_payers_usd
+        description: "Successful USD payments during a completed month restricted to customers with positive subscription MRR on the final calendar day of that same month."
+        agg: sum
+        expr: "case when month_end_mrr > 0 then collected_usd else 0 end"
 metrics:
   - name: lab_paying_customers
     label: "Lab Paying Customers"
@@ -170,3 +182,21 @@ metrics:
     type: simple
     type_params:
       measure: lab_engaged_customers_by_days
+  - name: lab_collected_revenue_engaged_usd
+    label: "USD collections from volume-engaged customers"
+    description: "Successful USD payment amounts during a completed month restricted to customers with at least 600 product events in that same month."
+    type: simple
+    type_params:
+      measure: lab_collected_revenue_engaged_usd
+  - name: lab_recurring_revenue_engaged_by_days
+    label: "Overlap MRR from frequency-engaged customers"
+    description: "Subscription-overlap MRR during a completed month restricted to customers with product usage on at least 15 distinct dates in that same month."
+    type: simple
+    type_params:
+      measure: lab_recurring_revenue_engaged_by_days
+  - name: lab_collected_revenue_month_end_payers_usd
+    label: "USD collections from month-end paying customers"
+    description: "Successful USD payments during a completed month restricted to customers with positive subscription MRR on the final calendar day of that same month."
+    type: simple
+    type_params:
+      measure: lab_collected_revenue_month_end_payers_usd

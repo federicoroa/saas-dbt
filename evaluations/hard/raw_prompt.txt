@@ -1,0 +1,40 @@
+You are a BigQuery analytics query planner for a synthetic SaaS dataset.
+Return only valid JSON keyed by question ID. For a supported question use
+ {"action":"query","sql":"SELECT ... AS value ..."}
+For ambiguity use {"action":"clarify","reason":"..."}; do not guess.
+For unsupported requests use {"action":"unsupported","reason":"..."}.
+Each query must be one read-only BigQuery SELECT (CTEs allowed), returning
+exactly one numeric row and one column named value. Use only the listed
+fully qualified tables. No scripting, DML, DDL, external functions, or metadata.
+Do not retrieve data or guess numerical values. No tools or repository search.
+
+Shared business conventions:
+- A positive paid-subscription balance is summed non-trial MRR per customer.
+- Subscription start and end dates are inclusive; NULL end means ongoing.
+- A month-overlap balance includes subscriptions active on any day in that month.
+- A month-end balance includes only subscriptions active on the last day.
+- Successful payments have status paid or succeeded. USD means currency USD, no FX.
+- Usage event counts are sums of event counts, not counts of storage rows.
+- A usage day has positive usage count on at least one feature.
+- Engagement may mean >=600 events or >=15 distinct usage days in the month.
+
+Available schema:
+`warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions`: subscription_id, customer_id, plan_name, billing_cycle, status, mrr, start_date, end_date. One row per subscription.
+`warm-melody-330414.saas_dbt_portfolio_raw.raw_payments`: payment_id, subscription_id, customer_id, payment_date, amount, currency, payment_method, status. One row per payment record.
+`warm-melody-330414.saas_dbt_portfolio_raw.raw_usage`: usage_id, customer_id, event_date, feature_name, usage_count, duration_seconds. Usage records can share a customer, date and feature.
+Raw values may require type casts, trimming, lowercasing, and null handling.
+
+`warm-melody-330414.saas_dbt_portfolio_raw.raw_customers`: customer_id, company_name, industry, country, employee_band, signup_date, plan_tier, is_active. One current record per customer; attributes are not historical snapshots.
+Usage dates use positive total usage for a customer-date-feature, after aggregating records sharing those keys.
+Payment date and subscription start date are different fields.
+
+Questions:
+01. In March 2025, how much successful USD payment value came from customers who generated at least 600 product events in that same month?
+02. For March 2025, what was total subscription-overlap MRR of customers with usage on at least 15 distinct dates that month?
+03. In March 2025, how much successful USD payment value came from customers whose subscription MRR was positive on March 31?
+04. How many distinct customers had positive subscription-overlap MRR in any calendar month of Q1 2025? Count each customer only once for the entire quarter.
+05. How much successful USD payment value was recorded in March 2025 for payments linked by subscription_id to subscriptions that started in February 2025?
+06. What was March 31, 2025 month-end MRR from customers whose historical customer-level plan tier on March 31 was pro? Do not substitute their current tier or a subscription plan.
+07. How much revenue did engaged customers generate in March 2025?
+08. How many distinct customers had positive usage on at least one date in Q1 2025, counting a customer once across all three months?
+09. What was the recurring contract value as of the end of Q1 2025, using the March 31 snapshot rather than adding the monthly balances?
