@@ -1,0 +1,86 @@
+name: Free local-model benchmark
+on:
+  push:
+    branches: [eval-lab]
+    paths:
+      - 'evaluations/expanded/ollama-run-request.txt'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: saas-ollama-eval
+  cancel-in-progress: false
+jobs:
+  qwen:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      MODEL: qwen2.5-coder:7b
+      OLLAMA_IMAGE: ollama/ollama:0.40.26
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install lightweight evaluation dependency
+        run: python -m pip install 'PyYAML>=6,<7'
+      - name: Start local CPU model
+        run: |
+          set -euo pipefail
+          docker pull "$OLLAMA_IMAGE"
+          docker image inspect "$OLLAMA_IMAGE" --format '{{json .RepoDigests}}'
+          docker run -d --name eval-ollama -p 127.0.0.1:11434:11434 -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_MAX_LOADED_MODELS=1 "$OLLAMA_IMAGE"
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags
+          docker exec eval-ollama ollama pull "$MODEL"
+          docker exec eval-ollama ollama list
+          docker exec eval-ollama ollama --version
+          curl -fsS http://127.0.0.1:11434/api/tags
+      - name: Run 40 questions across three arms with no paid API
+        run: |
+          set -euo pipefail
+          python -m evaluations.run_expanded generate --provider ollama --model "$MODEL" --batch-size 5 --max-calls 24 --max-output 3000 --output .eval-results/qwen.json --record-invalid --progress --run
+          cat .eval-results/qwen.json
+      - name: Stop inference container
+        if: always()
+        run: docker rm -f eval-ollama || true
+      - name: Preserve completed local responses in logs even on failure
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for p in sorted(Path(".eval-cache").glob("*.json")):
+              print(json.dumps({"cache_key":p.stem,"record":json.loads(p.read_text())}))
+          PY
+      - name: Install warehouse scoring dependencies
+        run: |
+          python -m pip install -r evaluations/expanded/requirements.txt -r analytics/requirements.txt 'dbt-core==1.12.8' 'dbt-bigquery==1.12.5' 'dbt-metricflow[dbt-bigquery]'
+      - name: Authenticate isolated warehouse
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          project_id: warm-melody-330414
+          workload_identity_provider: projects/658826885273/locations/global/workloadIdentityPools/saas-eval-ci/providers/github
+          service_account: saas-eval-ci@warm-melody-330414.iam.gserviceaccount.com
+      - name: Execute and score model responses against independent references
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          set -euo pipefail
+          dbt parse
+          python -m evaluations.run_expanded score .eval-results/qwen.json --execute --output .eval-results/qwen-scores.json
+          cat .eval-results/qwen-scores.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s=json.load(open(".eval-results/qwen-scores.json"))["scores"]
+          print("## Qwen2.5-Coder 7B results\n")
+          print("| Arm | Correct | Executed | Silent errors |")
+          print("|---|---:|---:|---:|")
+          for mode,r in s.items(): print(f"| {mode} | {r['correct']}/{r['total']} | {r['executed']} | {r['silent_errors']} |")
+          PY

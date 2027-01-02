@@ -141,6 +141,19 @@ class RunnerTests(unittest.TestCase):
             args.max_calls=1
             self.assertFalse(r.generate(args)["within_limits"])
 
+    def test_invalid_batch_can_be_recorded_without_retry(self):
+        def mock(provider,model,prompt,max_output):
+            ids=[line[:2] for line in prompt.split("Questions:\n")[1].splitlines()]
+            return json.dumps({ids[0]:{"action":"query","sql":"SELECT 1 AS value"}}),{"input_tokens":10,"output_tokens":15},model
+        with TemporaryDirectory() as tmp:
+            args=self.args(Path(tmp),mode="schema",dry_run=False,record_invalid=True)
+            r.generate(args,call=mock)
+            report=json.loads(args.output.read_text())
+            self.assertEqual(len(report["answers"]["schema"]),40)
+            self.assertEqual(sum(a["action"]=="invalid" for a in report["answers"]["schema"].values()),32)
+            self.assertTrue(all(x["invalid_output"] for x in report["batch_metadata"]))
+            self.assertEqual(r.generate(args,call=lambda *a:self.fail("cached"))["new_calls"],0)
+
     def test_duplicate_and_partial_output_rejected(self):
         with self.assertRaises(ValueError): r.json_unique('{"01":{},"01":{}}')
         with self.assertRaises(ValueError): r.validate_batch({"01":{}},e.cases()[:2])

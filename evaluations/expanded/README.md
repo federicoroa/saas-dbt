@@ -94,3 +94,27 @@ required in GitHub. No actual model accuracy is claimed until a real inference
 run has been scored. The 40-case suite is synthetic, reuses metrics and is not
 an independent sample of real-world questions. Equal documented SQL performance
 would be a legitimate outcome.
+
+## First inference run: local open-weight benchmark (2027-01-02)
+
+The opt-in `.github/workflows/ollama-benchmark.yml` uses a standard Linux CPU
+GitHub-hosted runner on this public repository; the job refuses private repositories.
+It runs Qwen2.5-Coder 7B using an Ollama Docker image, records the image digest,
+model manifest and version in logs, then stops the container before authenticating
+to the isolated BigQuery scoring environment. No LLM API secrets, paid inference
+providers, larger runners, or uploaded artifacts are involved. Model/engine tags
+can change; the recorded digests identify the actual run. BigQuery scoring uses
+the existing compute budget, as in normal CI. Trigger only by an explicit change
+to `evaluations/expanded/ollama-run-request.txt`; ordinary pushes do not start it.
+The malformed-output recording option preserves valid per-question objects when
+possible and scores missing/malformed answers as failures without retrying.
+
+A first cloud comparison is prepared but not authorized for paid execution:
+`gpt-6-luna` ($0.10 input and $0.50 output per million tokens, standard rates
+checked 2027-01-02), with a conservative full-run reservation of $0.0472936
+(24 requests, 3,000 output tokens maximum each). `gpt-6.1-terra` ($1/$5)
+is an optional stronger baseline at $0.472936 reserved. These are dry-run
+estimates, not invoices. See https://developers.openai.com/api/docs/models/gpt-6-luna
+and https://developers.openai.com/api/docs/models/gpt-6.1-terra. The Ollama
+run has no LLM API charge; standard GitHub hosted runner compute is free for
+public repositories (https://docs.github.com/en/actions/concepts/billing-and-usage).

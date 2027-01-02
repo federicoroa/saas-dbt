@@ -4,6 +4,7 @@ from decimal import Decimal
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 import time
 from urllib.request import Request, urlopen
@@ -27,16 +28,16 @@ def atomic_json(path,data):
     tmp.write_text(json.dumps(data,indent=2,default=str)+"\n")
     tmp.replace(path)
 
-def request_json(endpoint,payload,headers=None):
+def request_json(endpoint,payload,headers=None,timeout=180):
     req=Request(endpoint,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json",**(headers or {})},method="POST")
-    with urlopen(req,timeout=180) as response:
+    with urlopen(req,timeout=timeout) as response:
         return json.loads(response.read())
 
 def infer(provider,model,prompt,max_output):
     if provider=="ollama":
         result=request_json("http://127.0.0.1:11434/api/chat",{
           "model":model,"messages":[{"role":"user","content":prompt}],"stream":False,
-          "format":"json","options":{"num_predict":max_output,"temperature":0}})
+          "format":"json","options":{"num_predict":max_output,"temperature":0,"num_ctx":8192,"seed":42}}, timeout=600)
         return result["message"]["content"],{"input_tokens":result.get("prompt_eval_count"),
             "output_tokens":result.get("eval_count")},result.get("model",model)
     if provider=="openai":
@@ -80,7 +81,8 @@ def generate(args,call=infer):
         for i in range(0,len(questions),args.batch_size):
             subset=questions[i:i+args.batch_size]
             prompt=e.prompt(mode,subset)
-            payload={"version":1,"provider":args.provider,"model":args.model,
+            payload={"version":2,"provider":args.provider,"model":args.model,
+                     "record_invalid":getattr(args,"record_invalid",False),
                      "max_output":args.max_output,"prompt":prompt}
             digest=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
             path=args.cache/(digest+".json")
@@ -109,9 +111,23 @@ def generate(args,call=infer):
         if not hit:
             start=time.monotonic()
             body,usage,resolved_model=call(args.provider,args.model,payload["prompt"],args.max_output)
-            answers=validate_batch(json_unique(body),subset)
+            invalid_output=None
+            try:
+                answers=validate_batch(json_unique(body),subset)
+            except (ValueError,TypeError):
+                if not getattr(args,"record_invalid",False): raise
+                # Preserve valid per-question objects when possible; missing/invalid
+                # responses are explicitly tagged as harness failures, not invented SQL.
+                try: parsed=json_unique(body)
+                except (ValueError,TypeError): parsed={}
+                if not isinstance(parsed,dict): parsed={}
+                answers={c["id"]:parsed[c["id"]] if isinstance(parsed.get(c["id"]),dict)
+                         else {"action":"invalid","reason":"Missing or malformed model output"}
+                         for c in subset}
+                invalid_output=body
             record={"request":payload,"answers":answers,"usage":usage,"resolved_model":resolved_model,
                     "duration_seconds":round(time.monotonic()-start,3)}
+            if invalid_output is not None: record["invalid_output"]=invalid_output
             atomic_json(path,record)
             if args.provider=="openai":
                 if usage.get("input_tokens") is None or usage.get("output_tokens") is None:
@@ -124,7 +140,10 @@ def generate(args,call=infer):
         by_mode[mode].update(record["answers"])
         metadata.append({"mode":mode,"cache_hit":hit,"cache_key":path.stem,
                         "usage":record["usage"],"resolved_model":record["resolved_model"],
-                        "duration_seconds":record["duration_seconds"]})
+                        "duration_seconds":record["duration_seconds"],
+                        "invalid_output":record.get("invalid_output")})
+        if getattr(args,"progress",False):
+            print(f"{mode}: finished {len(by_mode[mode])}/40 questions (cache hit={hit})",file=sys.stderr,flush=True)
     report.update(estimated_new_inference_cost_usd=str(actual_cost),usage_unknown=unknown_usage,
                   batch_metadata=metadata,answers=by_mode)
     atomic_json(args.output,report)
@@ -150,6 +169,8 @@ def main(argv=None):
     a.add_argument("--output-price",type=Decimal,help="USD per million output tokens")
     a.add_argument("--budget-usd",type=Decimal)
     a.add_argument("--allow-paid",action="store_true")
+    a.add_argument("--record-invalid",action="store_true",help="Record missing/malformed model output as an evaluation failure instead of aborting")
+    a.add_argument("--progress",action="store_true",help="Print batch progress to stderr")
     # Default to offline. Explicit network opt-in is required for either backend.
     a.add_argument("--run",action="store_true",help="Actually invoke missing cache entries")
     r=sub.add_parser("reference",help="Validate all 40 independent references against MetricFlow")
