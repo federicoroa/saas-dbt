@@ -118,3 +118,7 @@ estimates, not invoices. See https://developers.openai.com/api/docs/models/gpt-6
 and https://developers.openai.com/api/docs/models/gpt-6.1-terra. The Ollama
 run has no LLM API charge; standard GitHub hosted runner compute is free for
 public repositories (https://docs.github.com/en/actions/concepts/billing-and-usage).
+
+### Follow-up pilot: structured output
+
+The first free run revealed unkeyed response objects; see [pilot review](qwen_v1_review.md) and [raw recovered candidates](qwen_v1_candidates.json). The revised run uses the identical model and five-question batches but explicitly specifies the outer ID mapping and applies a JSON Schema output envelope (required question IDs and per-arm plan shape; no correct logic or metric names are encoded). It runs the three arms on separate standard public CPU runners; no warehouse credentials are provided to the inference workflow. The existing authorized CI workflow remains the route for warehouse scoring of recovered outputs. No paid inference occurs.

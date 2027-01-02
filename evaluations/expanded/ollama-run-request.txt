@@ -1,1 +1,1 @@
-2027-01-02: first explicitly authorized free Qwen2.5-Coder 7B benchmark. No paid LLM API.
+2027-01-02: corrected structured-output pilot, all three free arms, no paid LLM API.

@@ -33,11 +33,24 @@ def request_json(endpoint,payload,headers=None,timeout=180):
     with urlopen(req,timeout=timeout) as response:
         return json.loads(response.read())
 
-def infer(provider,model,prompt,max_output):
+def response_schema(mode,subset):
+    """Constrain only the output envelope, not the analytical choices."""
+    string={"type":"string"}
+    fields={"action":{"type":"string","enum":["query"]}}
+    if mode=="semantic":
+        fields.update(metrics={"type":"array","items":string},start_date=string,
+                      end_date=string,group_by={"type":"array","items":string})
+    else:
+        fields["sql"]=string
+    item={"type":"object","properties":fields,"required":list(fields),"additionalProperties":False}
+    ids=[c["id"] for c in subset]
+    return {"type":"object","properties":{i:item for i in ids},"required":ids,"additionalProperties":False}
+
+def infer(provider,model,prompt,max_output,schema):
     if provider=="ollama":
         result=request_json("http://127.0.0.1:11434/api/chat",{
           "model":model,"messages":[{"role":"user","content":prompt}],"stream":False,
-          "format":"json","options":{"num_predict":max_output,"temperature":0,"num_ctx":8192,"seed":42}}, timeout=600)
+          "format":schema,"options":{"num_predict":max_output,"temperature":0,"num_ctx":8192,"seed":42}}, timeout=600)
         return result["message"]["content"],{"input_tokens":result.get("prompt_eval_count"),
             "output_tokens":result.get("eval_count")},result.get("model",model)
     if provider=="openai":
@@ -45,7 +58,7 @@ def infer(provider,model,prompt,max_output):
         if not key: raise ValueError("OPENAI_API_KEY not set")
         result=request_json("https://api.openai.com/v1/chat/completions",{
             "model":model,"messages":[{"role":"user","content":prompt}],
-            "max_completion_tokens":max_output,"response_format":{"type":"json_object"}},
+            "max_completion_tokens":max_output,"response_format":{"type":"json_schema","json_schema":{"name":"analytics_answers","strict":True,"schema":schema}}},
             {"Authorization":"Bearer "+key})
         usage=result.get("usage",{})
         return result["choices"][0]["message"]["content"],{"input_tokens":usage.get("prompt_tokens"),
@@ -81,7 +94,7 @@ def generate(args,call=infer):
         for i in range(0,len(questions),args.batch_size):
             subset=questions[i:i+args.batch_size]
             prompt=e.prompt(mode,subset)
-            payload={"version":2,"provider":args.provider,"model":args.model,
+            payload={"version":3,"response_schema":response_schema(mode,subset),"provider":args.provider,"model":args.model,
                      "record_invalid":getattr(args,"record_invalid",False),
                      "max_output":args.max_output,"prompt":prompt}
             digest=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
@@ -110,7 +123,7 @@ def generate(args,call=infer):
         hit=record is not None
         if not hit:
             start=time.monotonic()
-            body,usage,resolved_model=call(args.provider,args.model,payload["prompt"],args.max_output)
+            body,usage,resolved_model=call(args.provider,args.model,payload["prompt"],args.max_output,payload["response_schema"])
             invalid_output=None
             try:
                 answers=validate_batch(json_unique(body),subset)

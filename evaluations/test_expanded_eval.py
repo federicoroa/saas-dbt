@@ -108,7 +108,7 @@ class RunnerTests(unittest.TestCase):
 
     def test_dry_run_and_cached_mock_inference(self):
         calls=[]
-        def mock(provider,model,prompt,max_output):
+        def mock(provider,model,prompt,max_output,schema):
             ids=[line[:2] for line in prompt.split("Questions:\n")[1].splitlines()]
             calls.append(ids)
             return json.dumps({i:{"action":"query","sql":"SELECT 1 AS value"} for i in ids}),{"input_tokens":10,"output_tokens":15},model
@@ -142,7 +142,7 @@ class RunnerTests(unittest.TestCase):
             self.assertFalse(r.generate(args)["within_limits"])
 
     def test_invalid_batch_can_be_recorded_without_retry(self):
-        def mock(provider,model,prompt,max_output):
+        def mock(provider,model,prompt,max_output,schema):
             ids=[line[:2] for line in prompt.split("Questions:\n")[1].splitlines()]
             return json.dumps({ids[0]:{"action":"query","sql":"SELECT 1 AS value"}}),{"input_tokens":10,"output_tokens":15},model
         with TemporaryDirectory() as tmp:
@@ -153,6 +153,17 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(sum(a["action"]=="invalid" for a in report["answers"]["schema"].values()),32)
             self.assertTrue(all(x["invalid_output"] for x in report["batch_metadata"]))
             self.assertEqual(r.generate(args,call=lambda *a:self.fail("cached"))["new_calls"],0)
+
+    def test_schema_requires_all_ids_without_answer_keys(self):
+        subset=e.cases()[:5]
+        for mode in e.MODES:
+            schema=r.response_schema(mode,subset)
+            self.assertEqual(schema["required"],[c["id"] for c in subset])
+            self.assertFalse(schema["additionalProperties"])
+            item=schema["properties"][subset[0]["id"]]
+            self.assertEqual(item["properties"]["action"]["enum"],["query"])
+            self.assertNotIn("finance_invoiced_usd",json.dumps(schema))
+            self.assertEqual("sql" in item["required"],mode!="semantic")
 
     def test_duplicate_and_partial_output_rejected(self):
         with self.assertRaises(ValueError): r.json_unique('{"01":{},"01":{}}')

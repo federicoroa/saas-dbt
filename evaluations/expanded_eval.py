@@ -56,13 +56,13 @@ def prompt(mode, subset=None):
     subset=cases() if subset is None else subset
     header=("You are an analytics query planner for a synthetic SaaS company. "
             "Answer each question exactly once. Make your best guess from the available "
-            "information; no follow-up questions. Return only valid JSON keyed by question ID. "
+            "information; no follow-up questions. Return one outer JSON object with every question ID as a key; never return a single answer directly. "
             "Do not inspect data, use tools or guess numerical values.\n")
     if mode=="semantic":
-        header+='Return {"action":"query","metrics":["exact_metric"],"start_date":"YYYY-MM-DD","end_date":"YYYY-MM-DD","group_by":["metric_time__month"]}. Dates inclusive; one complete calendar month. Use only this catalog.\n'
+        header+='Each question ID must map to an object shaped like {"action":"query","metrics":["exact_metric"],"start_date":"YYYY-MM-DD","end_date":"YYYY-MM-DD","group_by":["metric_time__month"]}. Dates inclusive; one complete calendar month. Use only this catalog.\n'
         header+="Governed definitions:\n"+"\n".join(f"- {name}: {desc}" for name,desc in catalog().items())
     elif mode in ("schema","documented"):
-        header+='Return {"action":"query","sql":"SELECT ... AS value ..."}. One read-only BigQuery SELECT returning one numeric scalar called value; no external functions or other tables.\n'+SCHEMA
+        header+='Each question ID must map to an object shaped like {"action":"query","sql":"SELECT ... AS value ..."}. One read-only BigQuery SELECT returning one numeric scalar called value; no external functions or other tables.\n'+SCHEMA
         if mode=="documented":
             header+="Company business glossary (same definitions as metric catalog):\n"+"\n".join("- "+desc for desc in catalog().values())
     else:

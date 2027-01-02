@@ -1,0 +1,897 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5-coder:7b",
+  "batches": 24,
+  "cached_batches": 0,
+  "new_calls": 24,
+  "estimated_conservative_reservation_usd": "0",
+  "max_calls": 24,
+  "budget_usd": "None",
+  "dry_run": false,
+  "within_limits": true,
+  "estimated_new_inference_cost_usd": "0",
+  "usage_unknown": false,
+  "batch_metadata": [
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "10df96e4a63e6356ebcc14d48061e3818be17194e153b6ae43e31166591d1e50",
+      "usage": {
+        "input_tokens": 449,
+        "output_tokens": 73
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 42.37,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT SUM(net_amount) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_billing_records WHERE EXTRACT(YEAR FROM created_date) = 2025 AND EXTRACT(MONTH FROM created_date) = 3\"\n}"
+    },
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "47951ab54ab3b439ed0e720c46b451b00f624cc30a59e379cf5442d41583c761",
+      "usage": {
+        "input_tokens": 457,
+        "output_tokens": 70
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 22.032,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(DISTINCT customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01' AND current_mrr > 0\"\n}"
+    },
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "0aa17029ae61e9a15b3dea6518a2daa20dc70ae1f4e30bd870a8d122dd87029b",
+      "usage": {
+        "input_tokens": 462,
+        "output_tokens": 62
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 19.818,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(DISTINCT customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01'\"\n}"
+    },
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "80de0c6046ee9f888bb951c2362ff67adaf5f3ddd90de91f162cc5581528a8ba",
+      "usage": {
+        "input_tokens": 481,
+        "output_tokens": 62
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 20.041,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT SUM(churn_mrr_loss) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01'\"\n}"
+    },
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "31bc9e675bd448c939473d6439f83770cd0bdebe5b6b1257b859a8797f6406bc",
+      "usage": {
+        "input_tokens": 449,
+        "output_tokens": 73
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 22.298,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT SUM(net_amount) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_billing_records WHERE EXTRACT(YEAR FROM invoice_date) = 2025 AND EXTRACT(MONTH FROM invoice_date) = 2\"\n}"
+    },
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "296457dbe1177109085ffbf8b8452e62afba702b1f60066b7e4a4c9483d9672a",
+      "usage": {
+        "input_tokens": 465,
+        "output_tokens": 75
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 23.311,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(DISTINCT customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month BETWEEN '2025-02-01' AND '2025-02-28'\"\n}"
+    },
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "d3151166dc5509d264b3c6a0bfa02b7a140d26ca0b199502cb8c573ba68f36a8",
+      "usage": {
+        "input_tokens": 471,
+        "output_tokens": 68
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 21.442,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01' AND product_events > 100\"\n}"
+    },
+    {
+      "mode": "schema",
+      "cache_hit": false,
+      "cache_key": "3276d0c2bcdac284d3db6c2b2fac94c5944623a333d2b87f9ae31c3628645f64",
+      "usage": {
+        "input_tokens": 477,
+        "output_tokens": 355
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 97.813,
+      "invalid_output": "{\n  \"36\": \"SELECT ABS(SUM(churn_mrr_loss)) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-02-01'\",\n  \"37\": \"SELECT CAST(SUM(CASE WHEN churn_mrr_loss > 0 THEN 1 ELSE 0 END) AS FLOAT64) / COUNT(*) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01'\",\n  \"38\": \"SELECT SUM(CASE WHEN product_events > 10 THEN net_amount ELSE 0 END) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_billing_records WHERE invoice_date BETWEEN '2025-02-01' AND '2025-02-28'\",\n  \"39\": \"SELECT SUM(CASE WHEN active_usage_days > 30 THEN net_amount ELSE 0 END) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_billing_records WHERE invoice_date BETWEEN '2025-02-01' AND '2025-02-28'\",\n  \"40\": \"SELECT SUM(CASE WHEN month_end_mrr > 0 THEN net_amount ELSE 0 END) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-02-01'\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "3e249ed721c5aeaeb4a54b356298ca3ce9add5390abdcdd17ff0f8d1fb61c9f2",
+      "usage": {
+        "input_tokens": 1018,
+        "output_tokens": 100
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 48.264,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT SUM(amount) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_billing_records WHERE settlement_date BETWEEN '2025-03-01' AND '2025-03-31' AND status IN ('paid', 'succeeded') AND currency = 'USD' AND is_test = FALSE AND is_disputed = FALSE\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "f81510d3a79cbcfe44632657055b9e1aae3d91bcaced5845ca941720fcb10a6b",
+      "usage": {
+        "input_tokens": 1026,
+        "output_tokens": 70
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 22.78,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(DISTINCT customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01' AND current_mrr > 0\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "72e2c2909bf2dd38207e67495fd774cc8d92a72904be6e112491610079edc71b",
+      "usage": {
+        "input_tokens": 1031,
+        "output_tokens": 71
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 23.266,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(DISTINCT customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01' AND product_events >= 600\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "b06c63a5550b4cc914fd745b3fdc6c26c8377c1f2d750acbc9519b612cbab1e6",
+      "usage": {
+        "input_tokens": 1050,
+        "output_tokens": 76
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 24.517,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT SUM(CASE WHEN churn_mrr_loss > 0 THEN churn_mrr_loss ELSE 0 END) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01'\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "dd944a6e606b25867b8c67169316185af37017ed0980032c274aa6d7e0169b44",
+      "usage": {
+        "input_tokens": 1018,
+        "output_tokens": 107
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 31.971,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT SUM(CASE WHEN invoice_date BETWEEN '2025-02-01' AND '2025-02-28' THEN amount ELSE 0 END) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_billing_records WHERE currency = 'USD' AND status IN ('paid', 'succeeded') AND is_test = FALSE AND is_disputed = FALSE\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "fc7d2f3ecbd110869640be373e37b96d41bd3c25ddcd0d7b3692280b6652a78a",
+      "usage": {
+        "input_tokens": 1034,
+        "output_tokens": 62
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 20.654,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(DISTINCT customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-02-01'\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "f17c2fc159370444c28bfce15576429038bd303bbcadd401ad2851676edd06a0",
+      "usage": {
+        "input_tokens": 1040,
+        "output_tokens": 71
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 23.11,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT COUNT(DISTINCT customer_id) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-03-01' AND product_events >= 600\"\n}"
+    },
+    {
+      "mode": "documented",
+      "cache_hit": false,
+      "cache_key": "f2e8b4afb8ed5e8d4cff7240af6b6203525995c4d11fde3e76d2c5be7aebae32",
+      "usage": {
+        "input_tokens": 1046,
+        "output_tokens": 76
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 24.592,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"sql\": \"SELECT SUM(CASE WHEN churn_mrr_loss > 0 THEN churn_mrr_loss ELSE 0 END) AS value FROM warm-melody-330414.saas_eval_ci_marts.fct_customer_month WHERE month = '2025-02-01'\"\n}"
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "2428161dd75a2152b3f4c869582c0b57f81f42cf8f4ce5b1b0bdc5b316fee07c",
+      "usage": {
+        "input_tokens": 931,
+        "output_tokens": 67
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 44.214,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"metrics\": [\"finance_invoiced_usd\"],\n  \"start_date\": \"2025-03-01\",\n  \"end_date\": \"2025-03-31\",\n  \"group_by\": [\"metric_time__month\"]\n}"
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "9b81fd2c5e9f39e688c6da1b18046de97344ebe0967e60f9b5723653622de236",
+      "usage": {
+        "input_tokens": 939,
+        "output_tokens": 66
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 21.506,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"metrics\": [\"lab_paying_customers\"],\n  \"start_date\": \"2025-03-01\",\n  \"end_date\": \"2025-03-31\",\n  \"group_by\": [\"metric_time__month\"]\n}"
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "4ef502a83134c8e88728701104decd57a921a961ada149556dfc068a4b3b78d6",
+      "usage": {
+        "input_tokens": 944,
+        "output_tokens": 104
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 31.713,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"metrics\": [\"lab_collected_revenue_engaged_usd\", \"lab_engaged_customers_by_days\", \"lab_collected_revenue_usd\", \"lab_recorded_payments_usd\", \"lab_churned_customers\"],\n  \"start_date\": \"2025-03-01\",\n  \"end_date\": \"2025-03-31\",\n  \"group_by\": [\"metric_time__month\"]\n}"
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "ae7812b7761744b2c56e691ac37dc2ee4b388b8acca0e0f675b51f0f826c9368",
+      "usage": {
+        "input_tokens": 963,
+        "output_tokens": 373
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 105.047,
+      "invalid_output": null
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "2d221705be32f815d5e5b4f8c1ce3e3f61024a09ffa1e2fcd0a6f49c9a54e1ea",
+      "usage": {
+        "input_tokens": 931,
+        "output_tokens": 67
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 20.862,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"metrics\": [\"finance_invoiced_usd\"],\n  \"start_date\": \"2025-02-01\",\n  \"end_date\": \"2025-02-28\",\n  \"group_by\": [\"metric_time__month\"]\n}"
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "ddfb2fdaaf5860d03d2078a79a510c13a252e1ee2ebe24e2cd2d41563ce10771",
+      "usage": {
+        "input_tokens": 947,
+        "output_tokens": 362
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 101.914,
+      "invalid_output": null
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "abc2f81f6344c7bcc6c15db21346cd022fddf6d4761e079cd8a665e61d685f3e",
+      "usage": {
+        "input_tokens": 953,
+        "output_tokens": 66
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 21.577,
+      "invalid_output": "{\n  \"action\": \"query\",\n  \"metrics\": [\"lab_engaged_customers\"],\n  \"start_date\": \"2025-03-01\",\n  \"end_date\": \"2025-03-31\",\n  \"group_by\": [\"metric_time__month\"]\n}"
+    },
+    {
+      "mode": "semantic",
+      "cache_hit": false,
+      "cache_key": "1f14ea7db78ba8a1f9fc8d4e0861939128e7c33a6429570bbeb95e5c7d630ec1",
+      "usage": {
+        "input_tokens": 959,
+        "output_tokens": 292
+      },
+      "resolved_model": "qwen2.5-coder:7b",
+      "duration_seconds": 82.711,
+      "invalid_output": null
+    }
+  ],
+  "answers": {
+    "schema": {
+      "10": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "11": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "12": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "13": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "14": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "15": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "16": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "17": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "18": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "19": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "20": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "21": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "22": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "23": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "24": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "25": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "26": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "27": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "28": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "29": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "30": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "31": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "32": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "33": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "34": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "35": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "36": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "37": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "38": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "39": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "40": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "01": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "02": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "03": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "04": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "05": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "06": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "07": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "08": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "09": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      }
+    },
+    "documented": {
+      "10": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "11": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "12": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "13": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "14": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "15": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "16": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "17": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "18": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "19": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "20": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "21": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "22": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "23": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "24": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "25": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "26": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "27": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "28": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "29": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "30": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "31": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "32": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "33": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "34": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "35": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "36": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "37": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "38": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "39": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "40": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "01": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "02": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "03": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "04": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "05": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "06": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "07": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "08": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "09": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      }
+    },
+    "semantic": {
+      "10": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "11": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "12": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "13": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "14": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "15": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "16": {
+        "action": "query",
+        "metrics": [
+          "lab_churn_mrr_loss"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "17": {
+        "action": "query",
+        "metrics": [
+          "lab_customer_churn_rate"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "18": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_engaged_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "19": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue_engaged_by_days"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "20": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_month_end_payers_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "21": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "22": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "23": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "24": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "25": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "26": {
+        "action": "query",
+        "metrics": [
+          "lab_paying_customers"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "27": {
+        "action": "query",
+        "metrics": [
+          "lab_paying_customers_month_end"
+        ],
+        "start_date": "2025-02-28",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "28": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "29": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue_month_end"
+        ],
+        "start_date": "2025-03-31",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "30": {
+        "action": "query",
+        "metrics": [
+          "lab_product_active_customers"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "31": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "32": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "33": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "34": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "35": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "36": {
+        "action": "query",
+        "metrics": [
+          "lab_churn_mrr_loss"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "37": {
+        "action": "query",
+        "metrics": [
+          "lab_churn_customer_rate"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "38": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_engaged_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "39": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue_engaged_by_days"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "40": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_month_end_payers_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "01": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "02": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "03": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "04": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "05": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "06": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "07": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "08": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      },
+      "09": {
+        "action": "invalid",
+        "reason": "Missing or malformed model output"
+      }
+    }
+  }
+}
