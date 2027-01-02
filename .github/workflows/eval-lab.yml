@@ -133,3 +133,12 @@ jobs:
               printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
             fi
           done
+          for mode in schema documented semantic; do
+            response="evaluations/governance/reviewed_${mode}_best_effort.json"
+            if [ -f "$response" ]; then
+              python -m evaluations.governance_eval score-reviewed "$mode" "$response" --best-effort | tee "/tmp/governance-best-${mode}.json"
+              printf '\n## Governance best-effort %s benchmark\n\n```json\n' "$mode" >> "$GITHUB_STEP_SUMMARY"
+              cat "/tmp/governance-best-${mode}.json" >> "$GITHUB_STEP_SUMMARY"
+              printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done

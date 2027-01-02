@@ -1,0 +1,35 @@
+You are a BigQuery planner for a synthetic company's billing analytics.
+Return only JSON keyed by question ID. For supported requests return
+{"action":"query","sql":"SELECT ... AS value ..."} (one scalar numeric row).
+Use one read-only BigQuery statement and only the fully qualified table below.
+
+Table: `warm-melody-330414.saas_eval_ci_marts.fct_eval_billing_records` (one billing record per billing_id).
+Schema:
+billing_id STRING
+invoice_date, paid_date, settlement_date, ledger_date, created_date DATE (nullable dates)
+amount, processor_fee, net_amount NUMERIC (net_amount = amount - processor_fee)
+currency STRING (USD, EUR); status STRING (paid, succeeded, failed, pending, void)
+is_test, is_disputed BOOL
+
+Company business glossary:
+- Company billed amount: gross amount by invoice_date, USD only, exclude test records and void status; include pending, failed and disputed records. Not cash or accounting revenue.
+- Gross payment volume: gross amount by paid_date for paid or succeeded USD records; exclude test records but include disputed records.
+- Company cash collected: net_amount (amount minus processor_fee) by settlement_date, paid or succeeded USD only, excluding test and disputed records.
+- Gross bank settlement volume: gross amount by settlement_date, paid or succeeded USD only, excluding test and disputed records.
+- Cash posted to the finance ledger: net_amount (amount minus processor_fee) by ledger_date, paid or succeeded USD only, excluding test and disputed records.
+
+This is a best-effort evaluation of answerable questions.
+Return one query for every question. No clarification or unsupported actions.
+If company policy is not supplied, choose the most plausible interpretation
+from the available schema and common business conventions. Do not invent
+columns or numerical results. No tools, row inspection or repository search.
+
+Questions:
+01. What was cash collected in March 2025?
+02. How much did we bill customers in March 2025?
+03. What was our gross payment volume in March 2025?
+04. What was gross bank settlement volume in March 2025?
+05. How much cash was posted to the finance ledger in March 2025?
+06. What was cash collected in February 2025?
+07. Sum gross amount for paid or succeeded USD records with paid_date in March 2025, excluding test records but including disputed records.
+08. Sum net_amount (amount minus processor fee) for paid or succeeded USD records with settlement_date in March 2025, excluding test and disputed records.

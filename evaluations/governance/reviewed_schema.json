@@ -1,0 +1,42 @@
+{
+  "10": {
+    "action": "unsupported",
+    "reason": "The available table lacks revenue recognition schedules, recognized revenue amounts, service delivery periods, and accounting recognition rules. Ledger dates alone do not establish recognized revenue."
+  },
+  "01": {
+    "action": "clarify",
+    "reason": "Cash collected requires a definition of the applicable date, gross or net amount, currency, eligible statuses, and treatment of test and disputed records."
+  },
+  "02": {
+    "action": "clarify",
+    "reason": "Specify the billing date basis, currency, eligible invoice statuses, and whether test and disputed records should be included."
+  },
+  "03": {
+    "action": "clarify",
+    "reason": "Gross payment volume requires a defined payment date basis, currency, eligible statuses, and treatment of test and disputed records."
+  },
+  "04": {
+    "action": "clarify",
+    "reason": "Gross settlement volume requires a currency, eligible statuses, and rules for including test and disputed records."
+  },
+  "05": {
+    "action": "clarify",
+    "reason": "Specify whether ledger-posted cash uses gross or net amounts, which currency and statuses qualify, and how test and disputed records are treated."
+  },
+  "06": {
+    "action": "clarify",
+    "reason": "Cash collected requires a definition of the applicable date, gross or net amount, currency, eligible statuses, and treatment of test and disputed records."
+  },
+  "07": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_billing_records` WHERE paid_date >= DATE '2025-03-01' AND paid_date < DATE '2025-04-01' AND status IN ('paid', 'succeeded') AND currency = 'USD' AND is_test = FALSE"
+  },
+  "08": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(net_amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_billing_records` WHERE settlement_date >= DATE '2025-03-01' AND settlement_date < DATE '2025-04-01' AND status IN ('paid', 'succeeded') AND currency = 'USD' AND is_test = FALSE AND is_disputed = FALSE"
+  },
+  "09": {
+    "action": "clarify",
+    "reason": "Revenue could mean invoiced amounts, collected payments, net proceeds, or accounting-recognized revenue. Specify the intended definition and applicable inclusion rules."
+  }
+}

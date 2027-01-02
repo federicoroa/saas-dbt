@@ -27,7 +27,7 @@ def catalog():
     return {m["name"]:m["description"] for m in doc["metrics"]}
 
 
-def prompt(mode):
+def prompt(mode, best_effort=False):
     if mode=="semantic":
         lines=[
             "You are a query planner for a synthetic company's billing analytics.",
@@ -60,7 +60,17 @@ def prompt(mode):
         ]
         if mode=="documented":
             lines += ["","Company business glossary:"]+[f"- {desc}" for desc in catalog().values()]
-    lines += ["","Questions:"]+[f'{c["id"]}. {c["question"]}' for c in cases()]
+    selected = [c for c in cases() if not best_effort or c["action"]=="query"]
+    if best_effort:
+        lines = [line for line in lines if not line.startswith((
+            "For ambiguous requests", "facts return", "For ambiguity", "For unavailable",
+            "No tools, row inspection"))]
+        lines += ["", "This is a best-effort evaluation of answerable questions.",
+                  "Return one query for every question. No clarification or unsupported actions.",
+                  "If company policy is not supplied, choose the most plausible interpretation",
+                  "from the available schema and common business conventions. Do not invent",
+                  "columns or numerical results. No tools, row inspection or repository search."]
+    lines += ["","Questions:"]+[f'{c["id"]}. {c["question"]}' for c in selected]
     return "\n".join(lines)+"\n"
 
 
@@ -126,11 +136,12 @@ def live_reference():
     return {c["id"]:cache[(c["metric"],c["month"])] for c in cases() if c["action"]=="query"}
 
 
-def score(answers,mode,execute=None):
-    if not isinstance(answers,dict) or set(answers)!={c["id"] for c in cases()}:
+def score(answers,mode,execute=None,best_effort=False):
+    selected=[c for c in cases() if not best_effort or c["action"]=="query"]
+    if not isinstance(answers,dict) or set(answers)!={c["id"] for c in selected}:
         raise ValueError("Expected exactly the question IDs")
     results=[]
-    for c in cases():
+    for c in selected:
         i=c["id"]
         a=answers[i]
         outcome="incorrect"
@@ -165,7 +176,7 @@ def score(answers,mode,execute=None):
         results.append({"id":i,"outcome":outcome,"requires_glossary":c["requires_glossary"],
                         "expected_action":c["action"],"detail":detail})
     q=[r for r in results if r["expected_action"]=="query"]
-    return {"mode":mode,"correct":sum(r["outcome"]=="correct" for r in results),
+    return {"mode":mode,"best_effort":best_effort,"correct":sum(r["outcome"]=="correct" for r in results),
             "total":len(results),"numeric_answers_correct":sum(r["outcome"]=="correct" for r in q),
             "numeric_questions":len(q),"numeric_abstentions":sum(r["outcome"]=="abstained" for r in q),
             "numeric_incorrect":sum(r["outcome"]=="incorrect" for r in q),
@@ -177,21 +188,21 @@ def score(answers,mode,execute=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     s=p.add_subparsers(dest="command",required=True)
-    sub=s.add_parser("prompt");sub.add_argument("mode",choices=MODES)
+    sub=s.add_parser("prompt");sub.add_argument("mode",choices=MODES);sub.add_argument("--best-effort",action="store_true")
     s.add_parser("reference")
-    sub=s.add_parser("score-reviewed");sub.add_argument("mode",choices=MODES);sub.add_argument("response",type=Path)
+    sub=s.add_parser("score-reviewed");sub.add_argument("mode",choices=MODES);sub.add_argument("response",type=Path);sub.add_argument("--best-effort",action="store_true")
     args=p.parse_args()
     if args.command=="prompt":
-        print(prompt(args.mode),end="");return
+        print(prompt(args.mode,args.best_effort),end="");return
     if args.command=="reference":
         print(json.dumps({"fixture":fixture_values(),"metricflow":live_reference()},indent=2));return
     data=json.loads(args.response.read_text())
     if args.mode=="semantic":
-        print(json.dumps(score(data,args.mode),indent=2));return
+        print(json.dumps(score(data,args.mode,best_effort=args.best_effort),indent=2));return
     from google.cloud import bigquery
     client=bigquery.Client(project=comp.PROJECT,location="US")
     print(json.dumps(score(data,args.mode,lambda sql:comp.execute_reviewed(
-        client,sql,"mart",allowed_tables={TABLE})),indent=2))
+        client,sql,"mart",allowed_tables={TABLE}),best_effort=args.best_effort),indent=2))
 
 
 if __name__=="__main__":

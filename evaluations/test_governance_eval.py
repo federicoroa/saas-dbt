@@ -25,3 +25,12 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(result["correct"],9)
         self.assertEqual(result["numeric_abstentions"],1)
         self.assertEqual(result["numeric_incorrect"],0)
+
+    def test_best_effort_is_separate(self):
+        for mode in g.MODES:
+            p=g.prompt(mode,best_effort=True)
+            self.assertIn("No clarification or unsupported actions",p)
+            self.assertNotIn("09. What was revenue",p)
+            self.assertEqual(p,(g.DIR/f"{mode}_best_effort_prompt.txt").read_text())
+        data={c["id"]:g.plan(c) for c in g.cases() if c["action"]=="query"}
+        self.assertEqual(g.score(data,"semantic",best_effort=True)["correct"],8)

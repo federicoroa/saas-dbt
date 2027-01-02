@@ -71,3 +71,21 @@ Production governance can also be implemented with dbt metric views or a
 business glossary. The semantic layer is not the only solution: it provides a
 stable named interface that binds policy execution to the metric instead of
 requiring each consumer to reconstruct it.
+
+## Best-effort variant
+
+The initial schema-only response (reviewed_schema.json) safely abstained on all
+six glossary-dependent questions, answering only the two fully specified numeric
+controls. It also correctly identified the deliberate ambiguity and unavailable
+accounting metric. Its two read-only SQL statements were reviewed before execution.
+
+For a separate completion-oriented condition use the three
+`*_best_effort_prompt.txt` files. The intentionally ambiguous and unsupported
+questions (09 and 10) are removed; every remaining question must receive a query.
+The schema-only arm is instructed to choose the most plausible policy if none
+was supplied, while both documented arms retain their actual definitions.
+This simulates a no-follow-up user experience; it does not imply the original
+clarifications were failures. Use the same model and fresh chats.
+Record responses as `reviewed_<mode>_best_effort.json` after manual review.
+Do not combine the 8-question forced-completion score with the ten-question
+cautious score. The company-policy labels and numeric reference remain unchanged.
