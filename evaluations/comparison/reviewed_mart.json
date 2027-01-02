@@ -1,0 +1,50 @@
+{
+  "10": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01'"
+  },
+  "11": {
+    "action": "query",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND current_mrr > 0"
+  },
+  "12": {
+    "action": "clarify",
+    "reason": "Should recurring revenue be measured using the month-overlap MRR balance or the March 31 month-end MRR balance?"
+  },
+  "01": {
+    "action": "clarify",
+    "reason": "Should paying customers include customers with positive paid-subscription MRR at any point during March or only those with positive MRR on March 31?"
+  },
+  "02": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(month_end_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01'"
+  },
+  "03": {
+    "action": "query",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND active_usage_days >= 15"
+  },
+  "04": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(recorded_payments_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01'"
+  },
+  "05": {
+    "action": "query",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND month_end_mrr > 0"
+  },
+  "06": {
+    "action": "clarify",
+    "reason": "Should engagement be defined as at least 600 product events or at least 15 distinct usage days during March?"
+  },
+  "07": {
+    "action": "query",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND product_events >= 600"
+  },
+  "08": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(current_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01'"
+  },
+  "09": {
+    "action": "query",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND active_usage_days >= 20"
+  }
+}

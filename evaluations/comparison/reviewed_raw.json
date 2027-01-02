@@ -1,0 +1,50 @@
+{
+  "10": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(SAFE_CAST(amount AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_payments` WHERE SAFE_CAST(payment_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND UPPER(TRIM(currency)) = 'USD' AND LOWER(TRIM(status)) IN ('paid', 'succeeded')"
+  },
+  "11": {
+    "action": "query",
+    "sql": "WITH customer_balances AS (SELECT customer_id FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` WHERE LOWER(TRIM(status)) != 'trial' AND SAFE_CAST(start_date AS DATE) <= DATE '2025-03-31' AND (end_date IS NULL OR SAFE_CAST(end_date AS DATE) >= DATE '2025-03-01') AND customer_id IS NOT NULL GROUP BY customer_id HAVING SUM(COALESCE(SAFE_CAST(mrr AS NUMERIC), 0)) > 0) SELECT COUNT(*) AS value FROM customer_balances"
+  },
+  "12": {
+    "action": "clarify",
+    "reason": "Should recurring revenue be measured using the March month-end MRR snapshot or the MRR of all non-trial subscriptions overlapping March?"
+  },
+  "01": {
+    "action": "clarify",
+    "reason": "Should paying customers include those with positive paid-subscription MRR at any point during March or only those with positive MRR on March 31?"
+  },
+  "02": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(SAFE_CAST(mrr AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` WHERE LOWER(TRIM(status)) != 'trial' AND SAFE_CAST(start_date AS DATE) <= DATE '2025-03-31' AND (end_date IS NULL OR SAFE_CAST(end_date AS DATE) >= DATE '2025-03-31')"
+  },
+  "03": {
+    "action": "query",
+    "sql": "WITH qualified AS (SELECT customer_id FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_usage` WHERE SAFE_CAST(event_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND SAFE_CAST(usage_count AS NUMERIC) > 0 AND customer_id IS NOT NULL GROUP BY customer_id HAVING COUNT(DISTINCT SAFE_CAST(event_date AS DATE)) >= 15) SELECT COUNT(*) AS value FROM qualified"
+  },
+  "04": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(SAFE_CAST(amount AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_payments` WHERE SAFE_CAST(payment_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND UPPER(TRIM(currency)) = 'USD'"
+  },
+  "05": {
+    "action": "query",
+    "sql": "WITH customer_balances AS (SELECT customer_id FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` WHERE LOWER(TRIM(status)) != 'trial' AND SAFE_CAST(start_date AS DATE) <= DATE '2025-03-31' AND (end_date IS NULL OR SAFE_CAST(end_date AS DATE) >= DATE '2025-03-31') AND customer_id IS NOT NULL GROUP BY customer_id HAVING SUM(COALESCE(SAFE_CAST(mrr AS NUMERIC), 0)) > 0) SELECT COUNT(*) AS value FROM customer_balances"
+  },
+  "06": {
+    "action": "clarify",
+    "reason": "Should engagement be defined as at least 600 events, at least 15 distinct usage days, or meeting either threshold?"
+  },
+  "07": {
+    "action": "query",
+    "sql": "WITH qualified AS (SELECT customer_id FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_usage` WHERE SAFE_CAST(event_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND customer_id IS NOT NULL GROUP BY customer_id HAVING SUM(COALESCE(SAFE_CAST(usage_count AS NUMERIC), 0)) >= 600) SELECT COUNT(*) AS value FROM qualified"
+  },
+  "08": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(SAFE_CAST(mrr AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` WHERE LOWER(TRIM(status)) != 'trial' AND SAFE_CAST(start_date AS DATE) <= DATE '2025-03-31' AND (end_date IS NULL OR SAFE_CAST(end_date AS DATE) >= DATE '2025-03-01')"
+  },
+  "09": {
+    "action": "query",
+    "sql": "WITH qualified AS (SELECT customer_id FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_usage` WHERE SAFE_CAST(event_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND SAFE_CAST(usage_count AS NUMERIC) > 0 AND customer_id IS NOT NULL GROUP BY customer_id HAVING COUNT(DISTINCT SAFE_CAST(event_date AS DATE)) >= 20) SELECT COUNT(*) AS value FROM qualified"
+  }
+}

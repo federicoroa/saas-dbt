@@ -66,6 +66,7 @@ jobs:
           mf query --metrics lab_recurring_revenue,lab_recurring_revenue_month_end,lab_paying_customers,lab_paying_customers_month_end --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31
           mf query --metrics lab_collected_revenue_usd,lab_recorded_payments_usd,lab_engaged_customers,lab_engaged_customers_by_days --group-by metric_time__month --start-time 2025-01-01 --end-time 2025-12-31
       - name: Cross-layer reference and reviewed SQL evaluation
+        id: compare
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/ci
         run: |
@@ -73,6 +74,16 @@ jobs:
           for mode in raw mart; do
             response="evaluations/comparison/reviewed_${mode}.json"
             if [ -f "$response" ]; then
-              python -m evaluations.comparison_eval score-reviewed "$mode" "$response"
+              python -m evaluations.comparison_eval score-reviewed "$mode" "$response" | tee "/tmp/${mode}-score.json"
+              python -c 'import json,sys; d=json.load(open(sys.argv[2])); print(f"{sys.argv[1]}_passed={d[\x27passed\x27]}")' "$mode" "/tmp/${mode}-score.json" >> "$GITHUB_OUTPUT"
+              printf '\n## %s SQL benchmark\n\n```json\n' "$mode" >> "$GITHUB_STEP_SUMMARY"
+              cat "/tmp/${mode}-score.json" >> "$GITHUB_STEP_SUMMARY"
+              printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
             fi
           done
+      - name: Raw SQL 12 of 12
+        if: steps.compare.outputs.raw_passed == '12'
+        run: echo "All raw SQL answers matched the reference"
+      - name: dbt mart SQL 12 of 12
+        if: steps.compare.outputs.mart_passed == '12'
+        run: echo "All mart SQL answers matched the reference"
