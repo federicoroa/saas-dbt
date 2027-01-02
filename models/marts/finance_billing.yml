@@ -59,31 +59,31 @@ semantic_models:
         expr: "case when currency = 'USD' and not is_test and not is_disputed and status in ('paid', 'succeeded') then net_amount else 0 end"
 metrics:
   - name: finance_invoiced_usd
-    label: Billed amount
+    label: Finance lifecycle - Billed amount
     description: "Company billed amount: gross amount by invoice_date, USD only, exclude test records and void status; include pending, failed and disputed records. Not cash or accounting revenue."
     type: simple
     type_params:
       measure: finance_invoiced_usd
   - name: finance_payment_volume_usd
-    label: Gross payment volume
+    label: Finance lifecycle - Gross payment volume
     description: "Gross payment volume: gross amount by paid_date for paid or succeeded USD records; exclude test records but include disputed records."
     type: simple
     type_params:
       measure: finance_payment_volume_usd
   - name: finance_cash_collected_usd
-    label: Cash collected
+    label: Finance lifecycle - Cash collected
     description: "Company cash collected: net_amount (amount minus processor_fee) by settlement_date, paid or succeeded USD only, excluding test and disputed records."
     type: simple
     type_params:
       measure: finance_cash_collected_usd
   - name: finance_gross_settlement_usd
-    label: Gross bank settlement volume
+    label: Finance lifecycle - Gross bank settlement volume
     description: "Gross bank settlement volume: gross amount by settlement_date, paid or succeeded USD only, excluding test and disputed records."
     type: simple
     type_params:
       measure: finance_gross_settlement_usd
   - name: finance_ledger_cash_usd
-    label: Cash posted to finance ledger
+    label: Finance lifecycle - Cash posted to finance ledger
     description: "Cash posted to the finance ledger: net_amount (amount minus processor_fee) by ledger_date, paid or succeeded USD only, excluding test and disputed records."
     type: simple
     type_params:

@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+import yaml
 from unittest.mock import patch
 
 from evaluations import expanded_eval as e
@@ -29,6 +30,14 @@ class ExpandedTests(unittest.TestCase):
             self.assertNotIn(definition,e.prompt("schema"))
         self.assertNotIn("finance_cash_collected_usd",e.prompt("schema"))
         self.assertEqual(e.plan("finance_cash_collected_usd","2025-02")["end_date"],"2025-02-28")
+
+    def test_metric_names_and_display_labels_are_unique(self):
+        metrics=[]
+        for p in (e.ROOT/"models").rglob("*.yml"):
+            metrics.extend((yaml.safe_load(p.read_text()) or {}).get("metrics",[]))
+        for field in ("name","label"):
+            values=[m[field] for m in metrics if field in m]
+            self.assertEqual(len(values),len(set(values)),field)
 
     def test_finance_source_reproducible_and_discriminating(self):
         with TemporaryDirectory() as t:
