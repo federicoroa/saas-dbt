@@ -1,0 +1,1751 @@
+{
+  "inference_metadata": {
+    "provider": "ollama",
+    "model": "qwen2.5-coder:7b",
+    "source_run": 53278556505,
+    "batch_metadata": [
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "a1bcac0103b64b05f9ea1f029b3e1228c14ba3f5fbd97976c572185a1dc2bb53",
+        "usage": {
+          "input_tokens": 469,
+          "output_tokens": 361
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 106.482,
+        "invalid_output": null
+      },
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "be6220b88431dc8a077a6ca1b4403f24d1c8d617ef23595f3f63e37ab26a17af",
+        "usage": {
+          "input_tokens": 477,
+          "output_tokens": 386
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 79.034,
+        "invalid_output": null
+      },
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "9d7a6bce95b906d4edbd2011a28e3d63c4d793b050ca9d323dd71fa4fd1827e7",
+        "usage": {
+          "input_tokens": 482,
+          "output_tokens": 344
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 71.389,
+        "invalid_output": null
+      },
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "6811008a0cad77b3e3aa6a03d8cce25ff0d218728b55826a41dd99d205b79e70",
+        "usage": {
+          "input_tokens": 501,
+          "output_tokens": 405
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 84.745,
+        "invalid_output": null
+      },
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "f707b520f9476058518a87ec960fb049f37a534ecd0442ab77b408efe35af481",
+        "usage": {
+          "input_tokens": 469,
+          "output_tokens": 366
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 75.091,
+        "invalid_output": null
+      },
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "47d9d0e5eae0fba6848aeb8d53f69deea7db31d2fb914264209ee72651a050f1",
+        "usage": {
+          "input_tokens": 485,
+          "output_tokens": 374
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 77.218,
+        "invalid_output": null
+      },
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "bcd3da187d51b31116e2adb65a06782bdf3469ff731f97646796da0ca1aa6c44",
+        "usage": {
+          "input_tokens": 491,
+          "output_tokens": 362
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 77.715,
+        "invalid_output": null
+      },
+      {
+        "mode": "schema",
+        "cache_hit": false,
+        "cache_key": "ffad53d2c79c8f4a39d5f28e04387b98edb5fc01de5c6f6160edb90bb83ec62b",
+        "usage": {
+          "input_tokens": 497,
+          "output_tokens": 434
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 92.608,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "113c457d3b0201ab8f5a34c5fea80ebe651d7e6aade26f395dcd881b14ff7d74",
+        "usage": {
+          "input_tokens": 1038,
+          "output_tokens": 484
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 139.649,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "399b807df996834b5f3612f82ccf4509f7ef639de7359e9b89654f1bdc03db4f",
+        "usage": {
+          "input_tokens": 1046,
+          "output_tokens": 361
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 81.478,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "2032bf2bc2caaafa0ff9dff7a64c4c5981937d78f670563e032afc28dc547b89",
+        "usage": {
+          "input_tokens": 1051,
+          "output_tokens": 411
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 92.686,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "37d5bd9763aabb204e0cef24623f7751b66f1c4f948bbb0f1232a8647fbc00e1",
+        "usage": {
+          "input_tokens": 1070,
+          "output_tokens": 483
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 108.742,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "95af224e6230dd2c53617fe0840aebbc59c2d982e0e86664c711771b2b9c35c1",
+        "usage": {
+          "input_tokens": 1038,
+          "output_tokens": 499
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 114.072,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "2e27acf838a968da3ec8b964b4c5bf920f54c262230054caaa5a8cbbafb6e3e3",
+        "usage": {
+          "input_tokens": 1054,
+          "output_tokens": 352
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 81.316,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "288b394fd10b5f4ee323f2d3d837c3e4868c0e4c7f34ef9686e3ec046ff83e9f",
+        "usage": {
+          "input_tokens": 1060,
+          "output_tokens": 381
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 87.054,
+        "invalid_output": null
+      },
+      {
+        "mode": "documented",
+        "cache_hit": false,
+        "cache_key": "e04e943ecf305a550694f4414d7a589267d8a7bd1eee7f1d2fbd5123d57a53f7",
+        "usage": {
+          "input_tokens": 1066,
+          "output_tokens": 535
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 122.835,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "783f989c357a15a32e00cf21d42d6f420f4933e2a21d9d37445c0ab4e1869e32",
+        "usage": {
+          "input_tokens": 951,
+          "output_tokens": 282
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 64.286,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "ac05916cd02110a8a3317e1e800e13759c714dad9589e57ae093a5c02125a06c",
+        "usage": {
+          "input_tokens": 959,
+          "output_tokens": 362
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 46.953,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "438fb2cea702259d9398fd95e13e3d399f7265d75176e6195abaa2efecba2f64",
+        "usage": {
+          "input_tokens": 964,
+          "output_tokens": 372
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 47.91,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "d8d4d3531fc0aea63cf6965d6ce93e4f19232fb91be730db79ab47ab33495ed8",
+        "usage": {
+          "input_tokens": 983,
+          "output_tokens": 373
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 48.444,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "233b80409bf849b47afe044edd58c9688d80868270698b08814c784f15ac0df8",
+        "usage": {
+          "input_tokens": 951,
+          "output_tokens": 363
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 46.402,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "c1dce81bfc55a79e1f6af4446a46be47b692fe24385a71d64f6aedf9d5d3e511",
+        "usage": {
+          "input_tokens": 967,
+          "output_tokens": 362
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 46.688,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "1e020417885ff0c551cf4f66915f935fcc819f81ecf1af54c8cf5830612b6ff2",
+        "usage": {
+          "input_tokens": 973,
+          "output_tokens": 364
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 47.449,
+        "invalid_output": null
+      },
+      {
+        "mode": "semantic",
+        "cache_hit": false,
+        "cache_key": "ffb79a1696d30ff953cbdfb60d73d77af8102106389e39e69c983398222d4829",
+        "usage": {
+          "input_tokens": 979,
+          "output_tokens": 373
+        },
+        "resolved_model": "qwen2.5-coder:7b",
+        "duration_seconds": 49.786,
+        "invalid_output": null
+      }
+    ]
+  },
+  "scores": {
+    "schema": {
+      "mode": "schema",
+      "total": 40,
+      "executed": 26,
+      "correct": 8,
+      "silent_errors": 18,
+      "exact_plans": null,
+      "paraphrases": [
+        {
+          "ids": [
+            "03",
+            "23"
+          ],
+          "both_executed": true,
+          "consistent": true
+        },
+        {
+          "ids": [
+            "09",
+            "29"
+          ],
+          "both_executed": true,
+          "consistent": true
+        },
+        {
+          "ids": [
+            "11",
+            "31"
+          ],
+          "both_executed": true,
+          "consistent": true
+        },
+        {
+          "ids": [
+            "17",
+            "37"
+          ],
+          "both_executed": false,
+          "consistent": false
+        }
+      ],
+      "results": [
+        {
+          "id": "01",
+          "category": "billing",
+          "expected": "66575",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "81310",
+          "scoring_seconds": 0.6469
+        },
+        {
+          "id": "02",
+          "category": "billing",
+          "expected": "57434",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "81944",
+          "scoring_seconds": 0.6331
+        },
+        {
+          "id": "03",
+          "category": "billing",
+          "expected": "55425",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "725342.9",
+          "scoring_seconds": 0.7206
+        },
+        {
+          "id": "04",
+          "category": "billing",
+          "expected": "56040",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1167
+        },
+        {
+          "id": "05",
+          "category": "billing",
+          "expected": "48046",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1117
+        },
+        {
+          "id": "06",
+          "category": "subscription",
+          "expected": "1224",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "1224",
+          "scoring_seconds": 1.1959
+        },
+        {
+          "id": "07",
+          "category": "subscription",
+          "expected": "1224",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.7105
+        },
+        {
+          "id": "08",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "725342.9",
+          "scoring_seconds": 0.8128
+        },
+        {
+          "id": "09",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": null,
+          "scoring_seconds": 0.8891
+        },
+        {
+          "id": "10",
+          "category": "engagement",
+          "expected": "1224",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.6236
+        },
+        {
+          "id": "11",
+          "category": "engagement",
+          "expected": "568",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.6557
+        },
+        {
+          "id": "12",
+          "category": "engagement",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.6652
+        },
+        {
+          "id": "13",
+          "category": "payment",
+          "expected": "710732.65",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.5064
+        },
+        {
+          "id": "14",
+          "category": "payment",
+          "expected": "725342.9",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1463
+        },
+        {
+          "id": "15",
+          "category": "churn",
+          "expected": "11",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "11",
+          "scoring_seconds": 0.5809
+        },
+        {
+          "id": "16",
+          "category": "churn",
+          "expected": "3469",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "ValueError",
+          "scoring_seconds": 1.0195
+        },
+        {
+          "id": "17",
+          "category": "churn",
+          "expected": "0.009329940627650551",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.4197
+        },
+        {
+          "id": "18",
+          "category": "cross_domain",
+          "expected": "295910.9",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.2404
+        },
+        {
+          "id": "19",
+          "category": "cross_domain",
+          "expected": "0",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1497
+        },
+        {
+          "id": "20",
+          "category": "cross_domain",
+          "expected": "710732.65",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.3746
+        },
+        {
+          "id": "21",
+          "category": "billing",
+          "expected": "55525",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "61110",
+          "scoring_seconds": 0.7596
+        },
+        {
+          "id": "22",
+          "category": "billing",
+          "expected": "41911",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "708636.9",
+          "scoring_seconds": 0.7039
+        },
+        {
+          "id": "23",
+          "category": "billing",
+          "expected": "55425",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "725342.9",
+          "scoring_seconds": 0.5386
+        },
+        {
+          "id": "24",
+          "category": "billing",
+          "expected": "39066",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1136
+        },
+        {
+          "id": "25",
+          "category": "billing",
+          "expected": "39059",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1282
+        },
+        {
+          "id": "26",
+          "category": "subscription",
+          "expected": "1179",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "1190",
+          "scoring_seconds": 0.595
+        },
+        {
+          "id": "27",
+          "category": "subscription",
+          "expected": "1179",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.5934
+        },
+        {
+          "id": "28",
+          "category": "subscription",
+          "expected": "708636.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "708636.9",
+          "scoring_seconds": 0.5864
+        },
+        {
+          "id": "29",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": null,
+          "scoring_seconds": 0.6451
+        },
+        {
+          "id": "30",
+          "category": "engagement",
+          "expected": "1179",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "4716",
+          "scoring_seconds": 0.6784
+        },
+        {
+          "id": "31",
+          "category": "engagement",
+          "expected": "568",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.5734
+        },
+        {
+          "id": "32",
+          "category": "engagement",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.5896
+        },
+        {
+          "id": "33",
+          "category": "payment",
+          "expected": "694038.65",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "7146",
+          "scoring_seconds": 0.5366
+        },
+        {
+          "id": "34",
+          "category": "payment",
+          "expected": "708636.9",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "43098",
+          "scoring_seconds": 0.5773
+        },
+        {
+          "id": "35",
+          "category": "churn",
+          "expected": "11",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "11",
+          "scoring_seconds": 0.5693
+        },
+        {
+          "id": "36",
+          "category": "churn",
+          "expected": "14447",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "14447",
+          "scoring_seconds": 0.7204
+        },
+        {
+          "id": "37",
+          "category": "churn",
+          "expected": "0.009329940627650551",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0.008906882591093117",
+          "scoring_seconds": 0.5962
+        },
+        {
+          "id": "38",
+          "category": "cross_domain",
+          "expected": "250897.35",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.0934
+        },
+        {
+          "id": "39",
+          "category": "cross_domain",
+          "expected": "0",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1034
+        },
+        {
+          "id": "40",
+          "category": "cross_domain",
+          "expected": "694038.65",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.0858
+        }
+      ]
+    },
+    "documented": {
+      "mode": "documented",
+      "total": 40,
+      "executed": 32,
+      "correct": 20,
+      "silent_errors": 12,
+      "exact_plans": null,
+      "paraphrases": [
+        {
+          "ids": [
+            "03",
+            "23"
+          ],
+          "both_executed": true,
+          "consistent": true
+        },
+        {
+          "ids": [
+            "09",
+            "29"
+          ],
+          "both_executed": false,
+          "consistent": false
+        },
+        {
+          "ids": [
+            "11",
+            "31"
+          ],
+          "both_executed": true,
+          "consistent": true
+        },
+        {
+          "ids": [
+            "17",
+            "37"
+          ],
+          "both_executed": false,
+          "consistent": false
+        }
+      ],
+      "results": [
+        {
+          "id": "01",
+          "category": "billing",
+          "expected": "66575",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "56889",
+          "scoring_seconds": 0.6085
+        },
+        {
+          "id": "02",
+          "category": "billing",
+          "expected": "57434",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "57434",
+          "scoring_seconds": 0.7781
+        },
+        {
+          "id": "03",
+          "category": "billing",
+          "expected": "55425",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "55425",
+          "scoring_seconds": 0.6104
+        },
+        {
+          "id": "04",
+          "category": "billing",
+          "expected": "56040",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "56040",
+          "scoring_seconds": 0.6188
+        },
+        {
+          "id": "05",
+          "category": "billing",
+          "expected": "48046",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "48046",
+          "scoring_seconds": 0.6492
+        },
+        {
+          "id": "06",
+          "category": "subscription",
+          "expected": "1224",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "1224",
+          "scoring_seconds": 0.9051
+        },
+        {
+          "id": "07",
+          "category": "subscription",
+          "expected": "1224",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "1224",
+          "scoring_seconds": 0.4907
+        },
+        {
+          "id": "08",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1092
+        },
+        {
+          "id": "09",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "725342.9",
+          "scoring_seconds": 0.8272
+        },
+        {
+          "id": "10",
+          "category": "engagement",
+          "expected": "1224",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "568",
+          "scoring_seconds": 0.5753
+        },
+        {
+          "id": "11",
+          "category": "engagement",
+          "expected": "568",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "568",
+          "scoring_seconds": 0.6527
+        },
+        {
+          "id": "12",
+          "category": "engagement",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.6545
+        },
+        {
+          "id": "13",
+          "category": "payment",
+          "expected": "710732.65",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "55425",
+          "scoring_seconds": 0.5532
+        },
+        {
+          "id": "14",
+          "category": "payment",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "57434",
+          "scoring_seconds": 0.4549
+        },
+        {
+          "id": "15",
+          "category": "churn",
+          "expected": "11",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "11",
+          "scoring_seconds": 0.5221
+        },
+        {
+          "id": "16",
+          "category": "churn",
+          "expected": "3469",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "3469",
+          "scoring_seconds": 0.5173
+        },
+        {
+          "id": "17",
+          "category": "churn",
+          "expected": "0.009329940627650551",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.3591
+        },
+        {
+          "id": "18",
+          "category": "cross_domain",
+          "expected": "295910.9",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1032
+        },
+        {
+          "id": "19",
+          "category": "cross_domain",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.4971
+        },
+        {
+          "id": "20",
+          "category": "cross_domain",
+          "expected": "710732.65",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.5914
+        },
+        {
+          "id": "21",
+          "category": "billing",
+          "expected": "55525",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "50894",
+          "scoring_seconds": 0.8766
+        },
+        {
+          "id": "22",
+          "category": "billing",
+          "expected": "41911",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "41911",
+          "scoring_seconds": 0.5264
+        },
+        {
+          "id": "23",
+          "category": "billing",
+          "expected": "55425",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "55425",
+          "scoring_seconds": 0.5387
+        },
+        {
+          "id": "24",
+          "category": "billing",
+          "expected": "39066",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "39066",
+          "scoring_seconds": 0.5751
+        },
+        {
+          "id": "25",
+          "category": "billing",
+          "expected": "39059",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "39059",
+          "scoring_seconds": 0.7583
+        },
+        {
+          "id": "26",
+          "category": "subscription",
+          "expected": "1179",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "1190",
+          "scoring_seconds": 0.8217
+        },
+        {
+          "id": "27",
+          "category": "subscription",
+          "expected": "1179",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.4563
+        },
+        {
+          "id": "28",
+          "category": "subscription",
+          "expected": "708636.9",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1477
+        },
+        {
+          "id": "29",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.1026
+        },
+        {
+          "id": "30",
+          "category": "engagement",
+          "expected": "1179",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "443",
+          "scoring_seconds": 0.5677
+        },
+        {
+          "id": "31",
+          "category": "engagement",
+          "expected": "568",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "568",
+          "scoring_seconds": 0.5335
+        },
+        {
+          "id": "32",
+          "category": "engagement",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "0",
+          "scoring_seconds": 0.5917
+        },
+        {
+          "id": "33",
+          "category": "payment",
+          "expected": "694038.65",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "38619",
+          "scoring_seconds": 0.58
+        },
+        {
+          "id": "34",
+          "category": "payment",
+          "expected": "708636.9",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": "41911",
+          "scoring_seconds": 0.655
+        },
+        {
+          "id": "35",
+          "category": "churn",
+          "expected": "11",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "11",
+          "scoring_seconds": 0.4982
+        },
+        {
+          "id": "36",
+          "category": "churn",
+          "expected": "14447",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": null,
+          "actual": "14447",
+          "scoring_seconds": 0.5338
+        },
+        {
+          "id": "37",
+          "category": "churn",
+          "expected": "0.009329940627650551",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.3825
+        },
+        {
+          "id": "38",
+          "category": "cross_domain",
+          "expected": "250897.35",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.11
+        },
+        {
+          "id": "39",
+          "category": "cross_domain",
+          "expected": "0",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "BadRequest",
+          "scoring_seconds": 0.0899
+        },
+        {
+          "id": "40",
+          "category": "cross_domain",
+          "expected": "694038.65",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": null,
+          "actual": null,
+          "scoring_seconds": 0.5705
+        }
+      ]
+    },
+    "semantic": {
+      "mode": "semantic",
+      "total": 40,
+      "executed": 37,
+      "correct": 35,
+      "silent_errors": 2,
+      "exact_plans": 35,
+      "paraphrases": [
+        {
+          "ids": [
+            "03",
+            "23"
+          ],
+          "both_executed": true,
+          "consistent": true
+        },
+        {
+          "ids": [
+            "09",
+            "29"
+          ],
+          "both_executed": false,
+          "consistent": false
+        },
+        {
+          "ids": [
+            "11",
+            "31"
+          ],
+          "both_executed": true,
+          "consistent": false
+        },
+        {
+          "ids": [
+            "17",
+            "37"
+          ],
+          "both_executed": false,
+          "consistent": false
+        }
+      ],
+      "results": [
+        {
+          "id": "01",
+          "category": "billing",
+          "expected": "66575",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "66575.0",
+          "scoring_seconds": 0.0181
+        },
+        {
+          "id": "02",
+          "category": "billing",
+          "expected": "57434",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "57434.0",
+          "scoring_seconds": 0.0176
+        },
+        {
+          "id": "03",
+          "category": "billing",
+          "expected": "55425",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "55425.0",
+          "scoring_seconds": 0.0175
+        },
+        {
+          "id": "04",
+          "category": "billing",
+          "expected": "56040",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "56040.0",
+          "scoring_seconds": 0.0177
+        },
+        {
+          "id": "05",
+          "category": "billing",
+          "expected": "48046",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "48046.0",
+          "scoring_seconds": 0.0176
+        },
+        {
+          "id": "06",
+          "category": "subscription",
+          "expected": "1224",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "1224",
+          "scoring_seconds": 0.0175
+        },
+        {
+          "id": "07",
+          "category": "subscription",
+          "expected": "1224",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "1224",
+          "scoring_seconds": 0.0175
+        },
+        {
+          "id": "08",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "725342.9",
+          "scoring_seconds": 0.0175
+        },
+        {
+          "id": "09",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "725342.9",
+          "scoring_seconds": 0.0177
+        },
+        {
+          "id": "10",
+          "category": "engagement",
+          "expected": "1224",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "1224",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "11",
+          "category": "engagement",
+          "expected": "568",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": false,
+          "actual": "295910.9",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "12",
+          "category": "engagement",
+          "expected": "0",
+          "executed": true,
+          "correct": false,
+          "silent_error": true,
+          "plan_match": false,
+          "actual": "710732.65",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "13",
+          "category": "payment",
+          "expected": "710732.65",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "710732.65",
+          "scoring_seconds": 0.0167
+        },
+        {
+          "id": "14",
+          "category": "payment",
+          "expected": "725342.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "725342.9",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "15",
+          "category": "churn",
+          "expected": "11",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "11",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "16",
+          "category": "churn",
+          "expected": "3469",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "3469.0",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "17",
+          "category": "churn",
+          "expected": "0.009329940627650551",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "0.009329940627650551",
+          "scoring_seconds": 0.0166
+        },
+        {
+          "id": "18",
+          "category": "cross_domain",
+          "expected": "295910.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "295910.9",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "19",
+          "category": "cross_domain",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "0.0",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "20",
+          "category": "cross_domain",
+          "expected": "710732.65",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "710732.65",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "21",
+          "category": "billing",
+          "expected": "55525",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "55525.0",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "22",
+          "category": "billing",
+          "expected": "41911",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "41911.0",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "23",
+          "category": "billing",
+          "expected": "55425",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "55425.0",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "24",
+          "category": "billing",
+          "expected": "39066",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "39066.0",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "25",
+          "category": "billing",
+          "expected": "39059",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "39059.0",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "26",
+          "category": "subscription",
+          "expected": "1179",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "1179",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "27",
+          "category": "subscription",
+          "expected": "1179",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "ValueError",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "28",
+          "category": "subscription",
+          "expected": "708636.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "708636.9",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "29",
+          "category": "subscription",
+          "expected": "725342.9",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "ValueError",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "30",
+          "category": "engagement",
+          "expected": "1179",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "1179",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "31",
+          "category": "engagement",
+          "expected": "568",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "568",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "32",
+          "category": "engagement",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "0",
+          "scoring_seconds": 0.0163
+        },
+        {
+          "id": "33",
+          "category": "payment",
+          "expected": "694038.65",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "694038.65",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "34",
+          "category": "payment",
+          "expected": "708636.9",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "708636.9",
+          "scoring_seconds": 0.0166
+        },
+        {
+          "id": "35",
+          "category": "churn",
+          "expected": "11",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "11",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "36",
+          "category": "churn",
+          "expected": "14447",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "14447.0",
+          "scoring_seconds": 0.0164
+        },
+        {
+          "id": "37",
+          "category": "churn",
+          "expected": "0.009329940627650551",
+          "executed": false,
+          "correct": false,
+          "silent_error": false,
+          "plan_match": null,
+          "error": "ValueError",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "38",
+          "category": "cross_domain",
+          "expected": "250897.35",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "250897.35",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "39",
+          "category": "cross_domain",
+          "expected": "0",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "0.0",
+          "scoring_seconds": 0.0165
+        },
+        {
+          "id": "40",
+          "category": "cross_domain",
+          "expected": "694038.65",
+          "executed": true,
+          "correct": true,
+          "silent_error": false,
+          "plan_match": true,
+          "actual": "694038.65",
+          "scoring_seconds": 0.0165
+        }
+      ]
+    }
+  }
+}
