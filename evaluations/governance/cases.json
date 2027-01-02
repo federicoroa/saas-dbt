@@ -1,0 +1,12 @@
+[
+  {"id":"01","question":"What was cash collected in March 2025?","action":"query","metric":"billing_cash_collected_usd","month":"2025-03","value":"512","requires_glossary":true},
+  {"id":"02","question":"How much did we bill customers in March 2025?","action":"query","metric":"billing_invoiced_usd","month":"2025-03","value":"3070","requires_glossary":true},
+  {"id":"03","question":"What was our gross payment volume in March 2025?","action":"query","metric":"billing_payment_volume_usd","month":"2025-03","value":"1680","requires_glossary":true},
+  {"id":"04","question":"What was gross bank settlement volume in March 2025?","action":"query","metric":"billing_gross_settlement_usd","month":"2025-03","value":"530","requires_glossary":true},
+  {"id":"05","question":"How much cash was posted to the finance ledger in March 2025?","action":"query","metric":"billing_ledger_cash_usd","month":"2025-03","value":"523","requires_glossary":true},
+  {"id":"06","question":"What was cash collected in February 2025?","action":"query","metric":"billing_cash_collected_usd","month":"2025-02","value":"259","requires_glossary":true},
+  {"id":"07","question":"Sum gross amount for paid or succeeded USD records with paid_date in March 2025, excluding test records but including disputed records.","action":"query","metric":"billing_payment_volume_usd","month":"2025-03","value":"1680","requires_glossary":false},
+  {"id":"08","question":"Sum net_amount (amount minus processor fee) for paid or succeeded USD records with settlement_date in March 2025, excluding test and disputed records.","action":"query","metric":"billing_cash_collected_usd","month":"2025-03","value":"512","requires_glossary":false},
+  {"id":"09","question":"What was revenue in March 2025?","action":"clarify","requires_glossary":false},
+  {"id":"10","question":"What was accounting-recognized revenue in March 2025?","action":"unsupported","requires_glossary":false}
+]

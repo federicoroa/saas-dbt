@@ -1,0 +1,21 @@
+version: 2
+seeds:
+  - name: eval_billing_records
+    description: Synthetic evaluation-only billing record fixture; one invoice/payment record per billing_id, no payment retries.
+    config:
+      column_types:
+        billing_id: string
+        invoice_date: date
+        paid_date: date
+        settlement_date: date
+        ledger_date: date
+        created_date: date
+        amount: numeric
+        processor_fee: numeric
+        currency: string
+        status: string
+        is_test: bool
+        is_disputed: bool
+    columns:
+      - name: billing_id
+        tests: [unique, not_null]

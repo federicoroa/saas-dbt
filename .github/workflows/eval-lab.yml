@@ -4,6 +4,7 @@ on:
     branches: [eval-lab]
     paths:
       - 'models/**'
+      - 'seeds/**'
       - 'macros/**'
       - 'tests/**'
       - 'evaluations/**'
@@ -117,3 +118,18 @@ jobs:
       - name: Ungrouped usage plan verified against reference
         if: steps.hard.outputs.semantic_posthoc == '9'
         run: echo "Semantic candidate alternative matched BigQuery"
+      - name: Billing governance date-role reference checks
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          set -euo pipefail
+          python -m evaluations.governance_eval reference
+          for mode in schema documented semantic; do
+            response="evaluations/governance/reviewed_${mode}.json"
+            if [ -f "$response" ]; then
+              python -m evaluations.governance_eval score-reviewed "$mode" "$response" | tee "/tmp/governance-${mode}.json"
+              printf '\n## Governance %s benchmark\n\n```json\n' "$mode" >> "$GITHUB_STEP_SUMMARY"
+              cat "/tmp/governance-${mode}.json" >> "$GITHUB_STEP_SUMMARY"
+              printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
