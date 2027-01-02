@@ -87,13 +87,13 @@ The default fixture demo is synthetic and requires no cloud credentials. The exi
 
 On the [eval-lab branch](https://github.com/federicoroa/saas-dbt/tree/eval-lab), an executable 40-question experiment compares schema-only Text-to-SQL, documented Text-to-SQL and governed MetricFlow plans against independently verified BigQuery reference values.
 
-| Approach | Correct answers |
-|---|---:|
-| Schema-only SQL | 8/40 (20%) |
-| Documented SQL | 20/40 (50%) |
-| Governed MetricFlow | 35/40 (87.5%) |
+| Approach | Qwen2.5-Coder 7B | ChatGPT (isolated GPT-6.2 agents) |
+|---|---:|---:|
+| Schema-only SQL | 8/40 (20%) | 28/40 (70%) |
+| Documented SQL | 20/40 (50%) | 38/40 (95%) |
+| Governed MetricFlow | 35/40 (87.5%) | 40/40 (100%) |
 
-With Qwen2.5-Coder 7B on synthetic SaaS data, the governed approach reduced silent numerical errors from 12 to 2 versus documented SQL. This is a single-model experiment, not a universal accuracy claim: metric selection still produced errors. [Case study and failure analysis](https://github.com/federicoroa/saas-dbt/blob/eval-lab/evaluations/expanded/CASE_STUDY.md).
+The stronger model narrowed the governed accuracy advantage over documented SQL from 37.5 to 5 percentage points. ChatGPT's two documented-SQL misses were empty-cohort NULL-versus-zero differences, while schema-only SQL guessed business thresholds and date/filter policies. Both experiments use the same synthetic questions and scoring harness; batching and structured-output enforcement differed. These results are not a universal accuracy claim. [Case study and raw executed scores](https://github.com/federicoroa/saas-dbt/blob/eval-lab/evaluations/expanded/CASE_STUDY.md).
 
 ## About
 
