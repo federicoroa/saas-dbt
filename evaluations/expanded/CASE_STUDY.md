@@ -50,8 +50,28 @@ Potential improvements (not implemented or evaluated in this run):
 
 If the date and identifier corrections were successful on these three observed cases, the historical score would hypothetically become 38/40 (95%). This is not a measured improvement. Preserve the baseline and rerun before claiming any gain.
 
+## Follow-up: stronger ChatGPT model (2027-01-02)
+
+Three GPT-6.2 ChatGPT agents, each with no prior conversation history, independently answered the full 40-question prompt for one arm. All 120 plans were captured once with no query repair, external data access or paid API calls. The same executable scoring harness and independent BigQuery/MetricFlow references were used. The exact hosted model serving variant, token usage and seed are not exposed. Unlike Qwen's eight five-question batches per arm with a provider-enforced JSON Schema, this used one full prompt per arm, with a text JSON output contract. Accordingly, this is a follow-up experiment, not a strictly controlled model-only comparison.
+
+| Approach | Qwen 7B accuracy | ChatGPT correct/40 | ChatGPT accuracy | ChatGPT executed | ChatGPT silent errors |
+|---|---:|---:|---:|---:|---:|
+| Schema-only SQL | 20% | 28 | 70% | 40 | 12 |
+| Documented SQL | 50% | 38 | 95% | 40 | 2 |
+| MetricFlow plans | 87.5% | 40 | 100% | 40 | 0 |
+
+All 40 ChatGPT semantic plans matched the exact reference plan; all four paraphrase pairs were consistent in every arm (consistently wrong is still possible). The semantic layer advantage over documented SQL shrank from 37.5 percentage points with Qwen to 5 points with ChatGPT. The documented SQL misses were Q19 and Q39, the same business metric in March and February: both correctly applied the 15-day activity threshold, but `SUM(current_mrr)` returned NULL for an empty cohort, while the defined reference result is zero. These are implementation-level null-handling differences, not distinct metric-selection misunderstandings. Using `COALESCE(SUM(current_mrr), 0)` would address the observed edge case; no repair was made or scored.
+
+In the schema-only arm, 8 errors arose from guessed engagement thresholds (10 events and 3 active days instead of the supplied business policy of 600 events and 15 days), and 4 from Finance cash date role / settlement dispute-filter differences. All queries executed; syntax validity did not imply correct business results.
+
+Takeaway: business definitions make a substantial difference (70% to 95% for ChatGPT); governed computation standardized the remaining null treatment and achieved 100% on this suite. These are observed results on a synthetic, repeated-metric benchmark, not a guarantee for other questions, datasets or models.
+
+- [ChatGPT candidates](chatgpt_candidates.json)
+- [ChatGPT executed scores](chatgpt_scores.json)
+- [Authorized scoring run](https://github.com/federicoroa/saas-dbt/actions/runs/53302762598)
+
 ## Limitations
-This is one small open-weight model, one run, and a handcrafted synthetic dataset. The forty questions reuse twenty metric definitions and include four same-month paraphrase pairs, so they are not independent observations. Several zero or coincidentally equal results can conceal logic errors. SQL is scored end-to-end under a restrictive read-only gate and may fail on otherwise repairable syntax or unsupported constructs; no automatic repair was allowed. The semantic interface provides a curated catalog of the available metrics and rejects invalid date/metric plans; this benchmark measures the complete interface, not a universal superiority claim about LLMs. The prompt glossary is shared, but the input representation is naturally different. It is not a claim that semantic execution is inherently more accurate than correctly authored SQL. In an earlier eight-question experiment both documented SQL and governed plans scored 100%. Repeat with a stronger independently run model before making broader claims.
+The initial comparison uses one small open-weight model and one run; the follow-up uses one stronger ChatGPT model and one run. Both use a handcrafted synthetic dataset. The forty questions reuse twenty metric definitions and include four same-month paraphrase pairs, so they are not independent observations. Several zero or coincidentally equal results can conceal logic errors. SQL is scored end-to-end under a restrictive read-only gate and may fail on otherwise repairable syntax or unsupported constructs; no automatic repair was allowed. The semantic interface provides a curated catalog of the available metrics and rejects invalid date/metric plans; this benchmark measures the complete interface, not a universal superiority claim about LLMs. The prompt glossary is shared, but the input representation is naturally different. It is not a claim that semantic execution is inherently more accurate than correctly authored SQL. In an earlier eight-question experiment both documented SQL and governed plans scored 100%. The independent ChatGPT follow-up is reported above; further models, repetitions and real-world questions are needed before making broader claims.
 
 ## Reproducibility
 - [Question set](cases.json)
@@ -62,4 +82,4 @@ This is one small open-weight model, one run, and a handcrafted synthetic datase
 - [Original pilot and format issue](qwen_v1_review.md)
 - [Evaluation documentation](README.md)
 
-Next: replicate with a stronger model under identical conditions, with explicit paid-inference approval if required.
+Next: repeat under matched batching and output constraints with other models or held-out cases, with explicit paid-inference approval if required.
