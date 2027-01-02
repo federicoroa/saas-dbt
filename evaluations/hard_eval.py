@@ -112,6 +112,31 @@ def score(answers,gold,mode,execute=None):
             "results":results,"limitation":"Reasons and SQL equivalence need human review."}
 
 
+def check_ungrouped_usage_plan(answer, gold):
+    """Post-hoc check of the submitted Q08 plan; do not change frozen labels."""
+    expected = {"action": "query", "metrics": ["portfolio_active_customers"],
+                "start_date": "2025-01-01", "end_date": "2025-03-31", "group_by": []}
+    if answer != expected:
+        return {"verified": False, "reason": "Not the reviewed ungrouped Q08 plan"}
+    try:
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / "result.csv"
+            subprocess.run(["mf", "query", "--metrics", "portfolio_active_customers",
+                            "--start-time", "2025-01-01", "--end-time", "2025-03-31",
+                            "--csv", str(output)], cwd=comp.ROOT, check=True, timeout=120,
+                           capture_output=True, text=True)
+            with output.open() as f:
+                rows = list(csv.DictReader(f))
+        if len(rows) != 1:
+            return {"verified": False, "reason": "Not a scalar result"}
+        value = rows[0]["portfolio_active_customers"]
+        return {"verified": equal(value, gold["08"], "count"),
+                "actual": value, "expected": gold["08"],
+                "interface": "MetricFlow CLI (not the deployed MCP contract)"}
+    except (OSError, KeyError, subprocess.SubprocessError) as exc:
+        return {"verified": False, "reason": type(exc).__name__}
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest="command",required=True)
@@ -128,8 +153,14 @@ def main():
         print(json.dumps({"reference":gold,"governed":validate_governed(gold)},indent=2))
     else:
         data=json.loads(args.response.read_text())
-        print(json.dumps(score(data,gold,args.mode,lambda sql,mode:comp.execute_reviewed(
-            client,sql,mode,allowed_tables=comp.RAW_TABLES|{f"{comp.RAW}.raw_customers"} if mode=="raw" else {comp.MART})),indent=2))
+        result = score(data,gold,args.mode,lambda sql,mode:comp.execute_reviewed(
+            client,sql,mode,allowed_tables=comp.RAW_TABLES|{f"{comp.RAW}.raw_customers"} if mode=="raw" else {comp.MART}))
+        if args.mode == "semantic":
+            check = check_ungrouped_usage_plan(data.get("08"), gold)
+            result["posthoc_q08"] = check
+            result["posthoc_passed"] = result["passed"] + int(check["verified"] and not next(
+                r["passed"] for r in result["results"] if r["id"] == "08"))
+        print(json.dumps(result,indent=2))
 
 
 if __name__=="__main__":

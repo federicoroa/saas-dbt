@@ -1,0 +1,71 @@
+{
+  "01": {
+    "action": "query",
+    "metrics": [
+      "lab_collected_revenue_engaged_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "02": {
+    "action": "query",
+    "metrics": [
+      "lab_recurring_revenue_engaged_by_days"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "03": {
+    "action": "query",
+    "metrics": [
+      "lab_collected_revenue_month_end_payers_usd"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  },
+  "04": {
+    "action": "unsupported",
+    "reason": "The catalog provides monthly distinct paying customer counts but cannot deduplicate paying customers across multiple calendar months."
+  },
+  "05": {
+    "action": "unsupported",
+    "reason": "No available metric or dimension supports restricting successful payments by the start date of their linked subscriptions."
+  },
+  "06": {
+    "action": "unsupported",
+    "reason": "The catalog exposes current customer plan tier, not historical customer-level plan tier as of March 31."
+  },
+  "07": {
+    "action": "clarify",
+    "reason": "Specify whether revenue means successful USD payments, subscription-overlap MRR, or another revenue definition, and whether engagement means at least 600 product events or usage on at least 15 distinct dates."
+  },
+  "08": {
+    "action": "query",
+    "metrics": [
+      "portfolio_active_customers"
+    ],
+    "start_date": "2025-01-01",
+    "end_date": "2025-03-31",
+    "group_by": []
+  },
+  "09": {
+    "action": "query",
+    "metrics": [
+      "lab_recurring_revenue_month_end"
+    ],
+    "start_date": "2025-03-01",
+    "end_date": "2025-03-31",
+    "group_by": [
+      "metric_time__month"
+    ]
+  }
+}

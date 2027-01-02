@@ -1,0 +1,38 @@
+{
+  "01": {
+    "action": "query",
+    "sql": "WITH engaged AS (SELECT customer_id FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_usage` WHERE SAFE_CAST(event_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' GROUP BY customer_id HAVING SUM(COALESCE(SAFE_CAST(usage_count AS NUMERIC), 0)) >= 600) SELECT COALESCE(SUM(SAFE_CAST(p.amount AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_payments` p INNER JOIN engaged e ON p.customer_id = e.customer_id WHERE SAFE_CAST(p.payment_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND LOWER(TRIM(p.status)) IN ('paid', 'succeeded') AND UPPER(TRIM(p.currency)) = 'USD'"
+  },
+  "02": {
+    "action": "query",
+    "sql": "WITH feature_days AS (SELECT customer_id, SAFE_CAST(event_date AS DATE) AS usage_date, LOWER(TRIM(feature_name)) AS feature FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_usage` WHERE SAFE_CAST(event_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' GROUP BY 1, 2, 3 HAVING SUM(COALESCE(SAFE_CAST(usage_count AS NUMERIC), 0)) > 0), engaged AS (SELECT customer_id FROM feature_days GROUP BY customer_id HAVING COUNT(DISTINCT usage_date) >= 15) SELECT COALESCE(SUM(SAFE_CAST(s.mrr AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` s INNER JOIN engaged e ON s.customer_id = e.customer_id WHERE LOWER(TRIM(s.status)) != 'trial' AND SAFE_CAST(s.start_date AS DATE) <= DATE '2025-03-31' AND (s.end_date IS NULL OR SAFE_CAST(s.end_date AS DATE) >= DATE '2025-03-01')"
+  },
+  "03": {
+    "action": "query",
+    "sql": "WITH paying AS (SELECT customer_id FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` WHERE LOWER(TRIM(status)) != 'trial' AND SAFE_CAST(start_date AS DATE) <= DATE '2025-03-31' AND (end_date IS NULL OR SAFE_CAST(end_date AS DATE) >= DATE '2025-03-31') GROUP BY customer_id HAVING SUM(COALESCE(SAFE_CAST(mrr AS NUMERIC), 0)) > 0) SELECT COALESCE(SUM(SAFE_CAST(p.amount AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_payments` p INNER JOIN paying c ON p.customer_id = c.customer_id WHERE SAFE_CAST(p.payment_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND LOWER(TRIM(p.status)) IN ('paid', 'succeeded') AND UPPER(TRIM(p.currency)) = 'USD'"
+  },
+  "04": {
+    "action": "query",
+    "sql": "WITH months AS (SELECT month_start FROM UNNEST([DATE '2025-01-01', DATE '2025-02-01', DATE '2025-03-01']) AS month_start), positive_balances AS (SELECT s.customer_id, m.month_start FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` s CROSS JOIN months m WHERE LOWER(TRIM(s.status)) != 'trial' AND SAFE_CAST(s.start_date AS DATE) <= LAST_DAY(m.month_start) AND (s.end_date IS NULL OR SAFE_CAST(s.end_date AS DATE) >= m.month_start) GROUP BY s.customer_id, m.month_start HAVING SUM(COALESCE(SAFE_CAST(s.mrr AS NUMERIC), 0)) > 0) SELECT COUNT(DISTINCT customer_id) AS value FROM positive_balances"
+  },
+  "05": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(SAFE_CAST(p.amount AS NUMERIC)), 0) AS value FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_payments` p INNER JOIN `warm-melody-330414.saas_dbt_portfolio_raw.raw_subscriptions` s ON p.subscription_id = s.subscription_id WHERE SAFE_CAST(p.payment_date AS DATE) BETWEEN DATE '2025-03-01' AND DATE '2025-03-31' AND SAFE_CAST(s.start_date AS DATE) BETWEEN DATE '2025-02-01' AND DATE '2025-02-28' AND LOWER(TRIM(p.status)) IN ('paid', 'succeeded') AND UPPER(TRIM(p.currency)) = 'USD'"
+  },
+  "06": {
+    "action": "unsupported",
+    "reason": "Historical customer-level plan tier is unavailable. The customer table contains only current attributes, and subscription plan names cannot substitute for historical customer-level tiers."
+  },
+  "07": {
+    "action": "clarify",
+    "reason": "Should engagement mean at least 600 product events, at least 15 distinct usage days, or either condition? Should revenue mean successful USD payments, subscription-overlap MRR, or month-end MRR?"
+  },
+  "08": {
+    "action": "query",
+    "sql": "WITH feature_days AS (SELECT customer_id, SAFE_CAST(event_date AS DATE) AS usage_date, LOWER(TRIM(feature_name)) AS feature FROM `warm-melody-330414.saas_dbt_portfolio_raw.raw_usage` WHERE SAFE_CAST(event_date AS DATE) BETWEEN DATE '2025-01-01' AND DATE '2025-03-31' GROUP BY 1, 2, 3 HAVING SUM(COALESCE(SAFE_CAST(usage_count AS NUMERIC), 0)) > 0) SELECT COUNT(DISTINCT customer_id) AS value FROM feature_days"
+  },
+  "09": {
+    "action": "clarify",
+    "reason": "Should recurring contract value mean month-end MRR, annualized recurring revenue (12 times month-end MRR), or total remaining contractual value? The March 31 snapshot date is clear, but the requested value definition is ambiguous."
+  }
+}

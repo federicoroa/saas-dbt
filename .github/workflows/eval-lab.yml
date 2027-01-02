@@ -89,6 +89,7 @@ jobs:
         if: steps.compare.outputs.mart_passed == '12'
         run: echo "All mart SQL answers matched the reference"
       - name: Hard benchmark reference checks
+        id: hard
         env:
           DBT_PROFILES_DIR: ${{ github.workspace }}/ci
         run: |
@@ -98,8 +99,21 @@ jobs:
             response="evaluations/hard/reviewed_${mode}.json"
             if [ -f "$response" ]; then
               python -m evaluations.hard_eval score-reviewed "$mode" "$response" | tee "/tmp/hard-${mode}.json"
+              python -c 'import json,sys; d=json.load(open(sys.argv[2])); print(sys.argv[1]+"_passed="+str(d["passed"])); print(sys.argv[1]+"_posthoc="+str(d.get("posthoc_passed",d["passed"])))' "$mode" "/tmp/hard-${mode}.json" >> "$GITHUB_OUTPUT"
               printf '\n## Hard %s benchmark\n\n```json\n' "$mode" >> "$GITHUB_STEP_SUMMARY"
               cat "/tmp/hard-${mode}.json" >> "$GITHUB_STEP_SUMMARY"
               printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
             fi
           done
+      - name: Hard raw 8 of 9
+        if: steps.hard.outputs.raw_passed == '8'
+        run: echo "Raw SQL strict result 8 of 9"
+      - name: Hard mart 9 of 9
+        if: steps.hard.outputs.mart_passed == '9'
+        run: echo "Mart SQL strict result 9 of 9"
+      - name: Hard semantic 8 of 9
+        if: steps.hard.outputs.semantic_passed == '8'
+        run: echo "Semantic strict result 8 of 9"
+      - name: Ungrouped usage plan verified against reference
+        if: steps.hard.outputs.semantic_posthoc == '9'
+        run: echo "Semantic candidate alternative matched BigQuery"

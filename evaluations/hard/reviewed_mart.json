@@ -1,0 +1,38 @@
+{
+  "01": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND product_events >= 600"
+  },
+  "02": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(current_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND active_usage_days >= 15"
+  },
+  "03": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01' AND month_end_mrr > 0"
+  },
+  "04": {
+    "action": "query",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month >= DATE '2025-01-01' AND month < DATE '2025-04-01' AND current_mrr > 0"
+  },
+  "05": {
+    "action": "unsupported",
+    "reason": "The available customer-month table does not contain subscription_id, subscription start dates, or payment-level subscription associations. Monthly payment aggregates cannot isolate payments linked to subscriptions that started in February 2025."
+  },
+  "06": {
+    "action": "unsupported",
+    "reason": "The available schema contains only current_plan_tier, not historical customer-level plan tiers. The customer's plan tier as of March 31, 2025 cannot be determined reliably."
+  },
+  "07": {
+    "action": "clarify",
+    "reason": "Should engagement mean at least 600 product events, at least 15 distinct usage days, or either condition? Should revenue mean subscription-overlap MRR, month-end MRR, successful USD payments, or all recorded USD payments?"
+  },
+  "08": {
+    "action": "query",
+    "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month >= DATE '2025-01-01' AND month < DATE '2025-04-01' AND active_usage_days > 0"
+  },
+  "09": {
+    "action": "query",
+    "sql": "SELECT COALESCE(SUM(month_end_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_eval_customer_month` WHERE month = DATE '2025-03-01'"
+  }
+}
