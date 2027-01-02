@@ -23,6 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build-evaluate:
+    if: "!contains(github.event.head_commit.message, '[score-chatgpt-agents]')"
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -169,3 +170,40 @@ jobs:
               printf '\n```\n' >> "$GITHUB_STEP_SUMMARY"
             fi
           done
+  score-chatgpt-agents:
+    if: contains(github.event.head_commit.message, '[score-chatgpt-agents]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install scoring dependencies
+        run: |
+          python -m pip install -r analytics/requirements.txt -r evaluations/expanded/requirements.txt 'dbt-core==1.12.8' 'dbt-bigquery==1.12.5' 'dbt-metricflow[dbt-bigquery]'
+          python -m pip check
+      - name: Authenticate with Google Cloud
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          project_id: warm-melody-330414
+          workload_identity_provider: projects/658826885273/locations/global/workloadIdentityPools/saas-eval-ci/providers/github
+          service_account: saas-eval-ci@warm-melody-330414.iam.gserviceaccount.com
+      - name: Parse catalog and score independent ChatGPT plans
+        env:
+          DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+        run: |
+          set -euo pipefail
+          dbt parse
+          python -m evaluations.run_expanded score evaluations/expanded/chatgpt_candidates.json --execute --output /tmp/chatgpt-scores.json
+          cat /tmp/chatgpt-scores.json
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          s=json.load(open("/tmp/chatgpt-scores.json"))["scores"]
+          print("## ChatGPT isolated-agent benchmark")
+          print("| Arm | Correct | Executed | Silent errors |")
+          print("|---|---:|---:|---:|")
+          for mode,r in s.items(): print(f"| {mode} | {r['correct']}/{r['total']} | {r['executed']} | {r['silent_errors']} |")
+          PY

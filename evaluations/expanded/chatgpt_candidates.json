@@ -1,0 +1,800 @@
+{
+  "provider": "chatgpt_isolated_agents",
+  "model": "GPT-6.2 (inherited ChatGPT agent model; exact serving variant not exposed)",
+  "method": "Three separate context-isolated agents (no prior conversation). One full 40-question prompt per arm, single response, no data access, no repair. Unlike Qwen v2 five-question batches with provider JSON Schema, this uses a single text JSON response per arm and no provider-enforced schema. Prompt read and answer written to isolated designated files. No API invocation or paid LLM inference.",
+  "paid_api_cost_usd": "0",
+  "batch_metadata": [
+    {
+      "mode": "schema",
+      "questions": 40,
+      "prompt_sha256": "7a2c22492ffd9e80bbef669793517b316172c31d21047f0b5e81f36b23314957",
+      "answer_sha256": "5fe20e4141eaef074e136cc5280adc5532f9a9ec5f762435df1f03f4707bd908",
+      "usage": null,
+      "cache_hit": false
+    },
+    {
+      "mode": "documented",
+      "questions": 40,
+      "prompt_sha256": "be15e8cfc35d5985f444219652db0cb0aa2f96a8f152fb67ab942a002558ccab",
+      "answer_sha256": "87c266fb499497aab5b27c4fffa57183d690487e2d0e81ad902b0448e85a98ae",
+      "usage": null,
+      "cache_hit": false
+    },
+    {
+      "mode": "semantic",
+      "questions": 40,
+      "prompt_sha256": "d6673eeb1e619c8a69130cffad02edb422756222b09480849ac6f3d8dab47254",
+      "answer_sha256": "6922101faebd4acd06cee2ead660e0079cb8be5ea4e9de9bbe7f39f668766962",
+      "usage": null,
+      "cache_hit": false
+    }
+  ],
+  "answers": {
+    "schema": {
+      "01": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE invoice_date >= DATE '2025-03-01' AND invoice_date < DATE '2025-04-01' AND NOT is_test AND currency = 'USD' AND status != 'void'"
+      },
+      "02": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE paid_date >= DATE '2025-03-01' AND paid_date < DATE '2025-04-01' AND NOT is_test AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "03": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(net_amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE paid_date >= DATE '2025-03-01' AND paid_date < DATE '2025-04-01' AND NOT is_test AND NOT is_disputed AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "04": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE settlement_date >= DATE '2025-03-01' AND settlement_date < DATE '2025-04-01' AND NOT is_test AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "05": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(net_amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE ledger_date >= DATE '2025-03-01' AND ledger_date < DATE '2025-04-01' AND NOT is_test AND NOT is_disputed AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "06": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(current_mrr > 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "07": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(month_end_mrr > 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "08": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(current_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "09": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(month_end_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "10": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(product_events > 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "11": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(product_events >= 10) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "12": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(active_usage_days >= 3) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "13": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "14": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(recorded_payments_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "15": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(previous_mrr > 0 AND month_end_mrr = 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "16": {
+        "action": "query",
+        "sql": "SELECT ABS(COALESCE(SUM(churn_mrr_loss), 0)) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "17": {
+        "action": "query",
+        "sql": "SELECT SAFE_DIVIDE(COUNTIF(previous_mrr > 0 AND month_end_mrr = 0), COUNTIF(previous_mrr > 0)) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "18": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND product_events >= 10"
+      },
+      "19": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(current_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND active_usage_days >= 3"
+      },
+      "20": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND month_end_mrr > 0"
+      },
+      "21": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE invoice_date >= DATE '2025-02-01' AND invoice_date < DATE '2025-03-01' AND NOT is_test AND currency = 'USD' AND status != 'void'"
+      },
+      "22": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE paid_date >= DATE '2025-02-01' AND paid_date < DATE '2025-03-01' AND NOT is_test AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "23": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(net_amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE paid_date >= DATE '2025-03-01' AND paid_date < DATE '2025-04-01' AND NOT is_test AND NOT is_disputed AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "24": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE settlement_date >= DATE '2025-02-01' AND settlement_date < DATE '2025-03-01' AND NOT is_test AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "25": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(net_amount), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE ledger_date >= DATE '2025-02-01' AND ledger_date < DATE '2025-03-01' AND NOT is_test AND NOT is_disputed AND currency = 'USD' AND status IN ('paid', 'succeeded')"
+      },
+      "26": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(current_mrr > 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "27": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(month_end_mrr > 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "28": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(current_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "29": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(month_end_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "30": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(product_events > 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "31": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(product_events >= 10) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "32": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(active_usage_days >= 3) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "33": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "34": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(recorded_payments_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "35": {
+        "action": "query",
+        "sql": "SELECT COUNTIF(previous_mrr > 0 AND month_end_mrr = 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "36": {
+        "action": "query",
+        "sql": "SELECT ABS(COALESCE(SUM(churn_mrr_loss), 0)) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "37": {
+        "action": "query",
+        "sql": "SELECT SAFE_DIVIDE(COUNTIF(previous_mrr > 0 AND month_end_mrr = 0), COUNTIF(previous_mrr > 0)) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "38": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND product_events >= 10"
+      },
+      "39": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(current_mrr), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND active_usage_days >= 3"
+      },
+      "40": {
+        "action": "query",
+        "sql": "SELECT COALESCE(SUM(collected_usd), 0) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND month_end_mrr > 0"
+      }
+    },
+    "documented": {
+      "01": {
+        "action": "query",
+        "sql": "SELECT SUM(amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE invoice_date >= DATE '2025-03-01' AND invoice_date < DATE '2025-04-01' AND currency = 'USD' AND NOT is_test AND status != 'void'"
+      },
+      "02": {
+        "action": "query",
+        "sql": "SELECT SUM(amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE paid_date >= DATE '2025-03-01' AND paid_date < DATE '2025-04-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test"
+      },
+      "03": {
+        "action": "query",
+        "sql": "SELECT SUM(net_amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE settlement_date >= DATE '2025-03-01' AND settlement_date < DATE '2025-04-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test AND NOT is_disputed"
+      },
+      "04": {
+        "action": "query",
+        "sql": "SELECT SUM(amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE settlement_date >= DATE '2025-03-01' AND settlement_date < DATE '2025-04-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test AND NOT is_disputed"
+      },
+      "05": {
+        "action": "query",
+        "sql": "SELECT SUM(net_amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE ledger_date >= DATE '2025-03-01' AND ledger_date < DATE '2025-04-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test AND NOT is_disputed"
+      },
+      "06": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND current_mrr > 0"
+      },
+      "07": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND month_end_mrr > 0"
+      },
+      "08": {
+        "action": "query",
+        "sql": "SELECT SUM(current_mrr) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "09": {
+        "action": "query",
+        "sql": "SELECT SUM(month_end_mrr) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "10": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND product_events > 0"
+      },
+      "11": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND product_events >= 600"
+      },
+      "12": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND active_usage_days >= 15"
+      },
+      "13": {
+        "action": "query",
+        "sql": "SELECT SUM(collected_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "14": {
+        "action": "query",
+        "sql": "SELECT SUM(recorded_payments_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "15": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND previous_mrr > 0 AND current_mrr = 0"
+      },
+      "16": {
+        "action": "query",
+        "sql": "SELECT ABS(SUM(churn_mrr_loss)) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND previous_mrr > 0 AND current_mrr = 0"
+      },
+      "17": {
+        "action": "query",
+        "sql": "SELECT SAFE_DIVIDE(COUNT(DISTINCT IF(previous_mrr > 0 AND current_mrr = 0, customer_id, NULL)), COUNT(DISTINCT IF(previous_mrr > 0, customer_id, NULL))) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "18": {
+        "action": "query",
+        "sql": "SELECT SUM(collected_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND product_events >= 600"
+      },
+      "19": {
+        "action": "query",
+        "sql": "SELECT SUM(current_mrr) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND active_usage_days >= 15"
+      },
+      "20": {
+        "action": "query",
+        "sql": "SELECT SUM(collected_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND month_end_mrr > 0"
+      },
+      "21": {
+        "action": "query",
+        "sql": "SELECT SUM(amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE invoice_date >= DATE '2025-02-01' AND invoice_date < DATE '2025-03-01' AND currency = 'USD' AND NOT is_test AND status != 'void'"
+      },
+      "22": {
+        "action": "query",
+        "sql": "SELECT SUM(amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE paid_date >= DATE '2025-02-01' AND paid_date < DATE '2025-03-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test"
+      },
+      "23": {
+        "action": "query",
+        "sql": "SELECT SUM(net_amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE settlement_date >= DATE '2025-03-01' AND settlement_date < DATE '2025-04-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test AND NOT is_disputed"
+      },
+      "24": {
+        "action": "query",
+        "sql": "SELECT SUM(amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE settlement_date >= DATE '2025-02-01' AND settlement_date < DATE '2025-03-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test AND NOT is_disputed"
+      },
+      "25": {
+        "action": "query",
+        "sql": "SELECT SUM(net_amount) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_billing_records` WHERE ledger_date >= DATE '2025-02-01' AND ledger_date < DATE '2025-03-01' AND currency = 'USD' AND status IN ('paid','succeeded') AND NOT is_test AND NOT is_disputed"
+      },
+      "26": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND current_mrr > 0"
+      },
+      "27": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND month_end_mrr > 0"
+      },
+      "28": {
+        "action": "query",
+        "sql": "SELECT SUM(current_mrr) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "29": {
+        "action": "query",
+        "sql": "SELECT SUM(month_end_mrr) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "30": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND product_events > 0"
+      },
+      "31": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01' AND product_events >= 600"
+      },
+      "32": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND active_usage_days >= 15"
+      },
+      "33": {
+        "action": "query",
+        "sql": "SELECT SUM(collected_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "34": {
+        "action": "query",
+        "sql": "SELECT SUM(recorded_payments_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01'"
+      },
+      "35": {
+        "action": "query",
+        "sql": "SELECT COUNT(DISTINCT customer_id) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND previous_mrr > 0 AND current_mrr = 0"
+      },
+      "36": {
+        "action": "query",
+        "sql": "SELECT ABS(SUM(churn_mrr_loss)) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND previous_mrr > 0 AND current_mrr = 0"
+      },
+      "37": {
+        "action": "query",
+        "sql": "SELECT SAFE_DIVIDE(COUNT(DISTINCT IF(previous_mrr > 0 AND current_mrr = 0, customer_id, NULL)), COUNT(DISTINCT IF(previous_mrr > 0, customer_id, NULL))) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-03-01'"
+      },
+      "38": {
+        "action": "query",
+        "sql": "SELECT SUM(collected_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND product_events >= 600"
+      },
+      "39": {
+        "action": "query",
+        "sql": "SELECT SUM(current_mrr) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND active_usage_days >= 15"
+      },
+      "40": {
+        "action": "query",
+        "sql": "SELECT SUM(collected_usd) AS value FROM `warm-melody-330414.saas_eval_ci_marts.fct_customer_month` WHERE month = DATE '2025-02-01' AND month_end_mrr > 0"
+      }
+    },
+    "semantic": {
+      "01": {
+        "action": "query",
+        "metrics": [
+          "finance_invoiced_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "02": {
+        "action": "query",
+        "metrics": [
+          "finance_payment_volume_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "03": {
+        "action": "query",
+        "metrics": [
+          "finance_cash_collected_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "04": {
+        "action": "query",
+        "metrics": [
+          "finance_gross_settlement_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "05": {
+        "action": "query",
+        "metrics": [
+          "finance_ledger_cash_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "06": {
+        "action": "query",
+        "metrics": [
+          "lab_paying_customers"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "07": {
+        "action": "query",
+        "metrics": [
+          "lab_paying_customers_month_end"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "08": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "09": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue_month_end"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "10": {
+        "action": "query",
+        "metrics": [
+          "lab_product_active_customers"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "11": {
+        "action": "query",
+        "metrics": [
+          "lab_engaged_customers"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "12": {
+        "action": "query",
+        "metrics": [
+          "lab_engaged_customers_by_days"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "13": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "14": {
+        "action": "query",
+        "metrics": [
+          "lab_recorded_payments_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "15": {
+        "action": "query",
+        "metrics": [
+          "lab_churned_customers"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "16": {
+        "action": "query",
+        "metrics": [
+          "lab_churn_mrr_loss"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "17": {
+        "action": "query",
+        "metrics": [
+          "lab_customer_churn_rate"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "18": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_engaged_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "19": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue_engaged_by_days"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "20": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_month_end_payers_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "21": {
+        "action": "query",
+        "metrics": [
+          "finance_invoiced_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "22": {
+        "action": "query",
+        "metrics": [
+          "finance_payment_volume_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "23": {
+        "action": "query",
+        "metrics": [
+          "finance_cash_collected_usd"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "24": {
+        "action": "query",
+        "metrics": [
+          "finance_gross_settlement_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "25": {
+        "action": "query",
+        "metrics": [
+          "finance_ledger_cash_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "26": {
+        "action": "query",
+        "metrics": [
+          "lab_paying_customers"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "27": {
+        "action": "query",
+        "metrics": [
+          "lab_paying_customers_month_end"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "28": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "29": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue_month_end"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "30": {
+        "action": "query",
+        "metrics": [
+          "lab_product_active_customers"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "31": {
+        "action": "query",
+        "metrics": [
+          "lab_engaged_customers"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "32": {
+        "action": "query",
+        "metrics": [
+          "lab_engaged_customers_by_days"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "33": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "34": {
+        "action": "query",
+        "metrics": [
+          "lab_recorded_payments_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "35": {
+        "action": "query",
+        "metrics": [
+          "lab_churned_customers"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "36": {
+        "action": "query",
+        "metrics": [
+          "lab_churn_mrr_loss"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "37": {
+        "action": "query",
+        "metrics": [
+          "lab_customer_churn_rate"
+        ],
+        "start_date": "2025-03-01",
+        "end_date": "2025-03-31",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "38": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_engaged_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "39": {
+        "action": "query",
+        "metrics": [
+          "lab_recurring_revenue_engaged_by_days"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      },
+      "40": {
+        "action": "query",
+        "metrics": [
+          "lab_collected_revenue_month_end_payers_usd"
+        ],
+        "start_date": "2025-02-01",
+        "end_date": "2025-02-28",
+        "group_by": [
+          "metric_time__month"
+        ]
+      }
+    }
+  }
+}
